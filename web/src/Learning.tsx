@@ -33,7 +33,7 @@ export function Roadmap() {
   const track=tracks.data?.find(t=>t.id===goal.track)
   return <div className="page narrow">
     <PageTitle title="Lộ trình học" description="Đi từ kiến thức nền đến ứng dụng và tình huống thực tế. Bạn có thể đổi thứ tự theo mục tiêu."
-      action={<div className="action-row"><ActionLink href="/ky-nang">Cây kỹ năng và kiểm tra đầu vào</ActionLink><ActionLink href="/cai-dat"><CalendarDays size={16} /> Thiết lập lịch học</ActionLink></div>} />
+      action={<div className="action-row"><ActionLink href="/bai-hoc">Bài học tương tác</ActionLink><ActionLink href="/ky-nang">Cây kỹ năng và kiểm tra đầu vào</ActionLink><ActionLink href="/cai-dat"><CalendarDays size={16} /> Thiết lập lịch học</ActionLink></div>} />
     {(topics.loading || dashboard.loading) && <Loading />}
     <Problem text={tracks.error || topics.error || dashboard.error || action.error} retry={tracks.error?tracks.reload:topics.error ? topics.reload : dashboard.error ? dashboard.reload : undefined} />
     {user && <section className="panel content-panel"><Field label="Chọn lộ trình"><select value={goal.track ?? ''} disabled={action.busy || !today}
@@ -65,7 +65,7 @@ export function Roadmap() {
           <div className="roadmap-content">
             <div className="metadata"><Badge tone={key}>{topic.stage}</Badge><span>{progress?.practicedQuestions ?? 0} / {progress?.catalogCount ?? 0} câu đã tự trả lời</span></div>
             <h2>{topic.name}</h2><p>{topic.check}</p>
-            <div className="action-row"><Link className="text-link" href={'/cau-hoi?topic=' + key}>Câu nên luyện <ArrowRight size={15} /></Link>
+            <div className="action-row"><Link className="text-link" href={'/bai-hoc?topic='+key}>Học kiến thức</Link><Link className="text-link" href={'/cau-hoi?topic=' + key}>Câu nên luyện <ArrowRight size={15} /></Link>
               <Link className="text-link" href={'/' + (topic.exerciseKind??(['sql', 'efcore', 'testing'].includes(key)?'sql':'coding')) + '/' + topic.exercise}>Bài áp dụng <ArrowRight size={15} /></Link>
               {user && <Button tone="quiet" aria-pressed={reviewing} disabled={action.busy} onClick={() => void save({
                 ...goal, reviewTopics: reviewing ? goal.reviewTopics.filter(x => x !== key) : [...goal.reviewTopics, key],

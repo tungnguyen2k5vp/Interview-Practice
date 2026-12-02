@@ -153,6 +153,7 @@ Catalog.Map(api);
 Practice.Map(api);
 KnowledgeChecks.Map(api);
 StudySessions.Map(api);
+Lessons.Map(api);
 Placement.Map(api);
 Learning.Map(api);
 Interviews.Map(api);

@@ -1,3 +1,9 @@
+# Kiểm định V4 · Phase 3 · 02/12/2026
+
+Thêm **30 bài học tự biên soạn** và 30 câu kiểm tra liên kết riêng biệt; tổng câu trong ngân hàng vẫn 500. Các bài tái sử dụng snippet, code review, bài C#/SQL và key đã có phiên bản. Không có code snippet, dataset hoặc quiz key mới. [Manifest](docs/content/lessons-manifest.json) khóa hash nội dung, nguồn và tham chiếu; gate `node web/checks/lesson-content.mjs` kiểm schema, mục tiêu kiểm tra riêng, DAG và toàn bộ liên kết. Kết quả 546 ca thực thi và 140 reference thuộc checkpoint trước, không được coi là chạy lại cho lần này.
+
+Đã đạt build/lint, .NET recall/import, validator và UI fixture trên Chrome. Kiểm SQL/API và bộ hồi quy mới chờ CI; host QA local chưa chạy vì quyền ngoài sandbox bị từ chối. Các kiểm thử mới kiểm việc đọc không tăng mastery/activity, bốn cách học, nộp thật và lịch ôn, owner, idempotency, draft/publish/version. [Báo cáo kiểm thử và ảnh](docs/qa/interactive-learning-20261202.md). Review kỹ thuật/UX được thực hiện trong luồng triển khai, không thay thế review chuyên gia hoặc kiểm chứng thiết bị vật lý. Nguồn Microsoft kế thừa hồ sơ kiểm định trước; chưa có lượt kiểm HTTP nguồn mới trong checkpoint này.
+
 # Kiểm định V4 · Phase 1–2 · 28/11/2026
 
 Baseline `30b34ea` đã được kiểm đếm lại từ seed và API: 256 câu, content harness 218 ca đạt, 13 nhóm journey và 16 nhóm upgrade đạt trước khi mở rộng. Checkpoint này hoàn thành Phase 1–2 của [kế hoạch V4](UPGRADE_PLAN_V4.md). Các kết quả V3 bên dưới được giữ làm lịch sử.

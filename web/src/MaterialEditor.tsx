@@ -5,7 +5,7 @@ import {Button,Field,Loading,PageTitle,Problem} from './ui'
 
 type Row={slug:string;title:string;latest:number;published?:number}
 type Detail={kind:string;slug:string;version:number;latest:number;versions:number[];published:boolean;content:Record<string,unknown>}
-const kinds:Record<string,string>={design:'Tình huống thiết kế',review:'Code review',exercise:'Coding, SQL và debugging',preset:'Bộ phỏng vấn',topic:'Nhóm kỹ năng',track:'Lộ trình'}
+const kinds:Record<string,string>={design:'Tình huống thiết kế',review:'Code review',exercise:'Coding, SQL và debugging',preset:'Bộ phỏng vấn',topic:'Nhóm kỹ năng',track:'Lộ trình',lesson:'Bài học tương tác'}
 function download(name:string,data:unknown){
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
   const a=document.createElement('a');a.href=url;a.download=name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)

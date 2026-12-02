@@ -630,3 +630,7 @@ ID được giữ theo URL đầy đủ, bao gồm query/fragment. Nhãn trong m
 | v4-u-ff2b3796b8ef | [Liên kết](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/claims?view=aspnetcore-10.0) | 1 | HTTPS đạt 28/11/2026 |
 | v4-u-ffc006dc0522 | [Liên kết](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2.remove?view=net-10.0) | 1 | HTTPS đạt 28/11/2026 |
 | v4-u-3ce7e1438e9a | [Liên kết](https://xlinux.nist.gov/dads/HTML/subsequence.html) | 1 | HTTPS đạt 28/11/2026 |
+
+## Bài học tương tác · 02/12/2026
+
+30 bài học tự biên soạn sử dụng hợp đồng Microsoft và các ví dụ đã có phiên bản trong catalog. Không lấy nội dung thương mại hoặc tài sản mới. Manifest tại docs/content/lessons-manifest.json ghi nguồn và hash từng bài; ngày snapshot không phải ngày kiểm HTTP mới. Snippet/key/dataset không được sao chép vào một hệ thống chấm thứ hai. Kết quả truy cập và thực thi cũ vẫn thuộc checkpoint tương ứng; phạm vi xác minh hiện tại ghi trong docs/qa/interactive-learning-20261202.md.

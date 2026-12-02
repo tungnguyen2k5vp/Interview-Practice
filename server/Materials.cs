@@ -39,7 +39,7 @@ internal sealed class Materials
     private MaterialItem[] published;
     private long loaded;
     private readonly SemaphoreSlim refresh = new(1,1);
-    internal static readonly string[] Kinds = ["design","review","exercise","preset","topic","track"];
+    internal static readonly string[] Kinds = ["design","review","exercise","preset","topic","track","lesson"];
     private static readonly Regex Key = new("^[a-z0-9]+(?:-[a-z0-9]+)*$",RegexOptions.CultureInvariant|RegexOptions.NonBacktracking);
     private static readonly JsonSerializerOptions Strict = new(DataJson.Options) {
         PropertyNameCaseInsensitive=false, AllowDuplicateProperties=false, UnmappedMemberHandling=System.Text.Json.Serialization.JsonUnmappedMemberHandling.Disallow
@@ -68,7 +68,8 @@ internal sealed class Materials
             ..Catalog.Topics.Select(x=>new MaterialItem("topic",x.Id,1,x.Name,x)),
             ..Interviews.Presets.Concat(Directory.GetFiles(dir,"interview-presets-batch-*.json").Order(StringComparer.Ordinal)
                 .SelectMany(f=>DataJson.Read<InterviewPreset[]>(File.ReadAllText(f)))).Select(x=>new MaterialItem("preset",x.Id,1,x.Name,x)),
-            ..tracks.Select(x=>new MaterialItem("track",x.Id,1,x.Name,x))];
+            ..tracks.Select(x=>new MaterialItem("track",x.Id,1,x.Name,x)),
+            ..Read<InteractiveLesson[]>("lessons.json").Select(x=>new MaterialItem("lesson",x.Slug,x.Version,x.Title,x))];
         if (seeds.DistinctBy(x=>(x.Kind,x.Slug,x.Version)).Count()!=seeds.Length) throw new InvalidDataException("Trùng phiên bản nội dung.");
         published=seeds;
     }
@@ -95,9 +96,9 @@ internal sealed class Materials
     {
         T Read<T>()=>JsonSerializer.Deserialize<T>(body,Strict)??throw ApiProblem.Invalid("Thiếu nội dung JSON.");
         object value=kind switch {"design"=>Read<DesignScenario>(),"review"=>Read<ReviewCase>(),"exercise"=>Read<ExerciseContent>(),
-            "preset"=>Read<InterviewPreset>(),"topic"=>Read<TopicInfo>(),"track"=>Read<RoadmapTrack>(),_=>throw ApiProblem.Invalid("Loại nội dung chưa được hỗ trợ.")};
+            "preset"=>Read<InterviewPreset>(),"topic"=>Read<TopicInfo>(),"track"=>Read<RoadmapTrack>(),"lesson"=>Read<InteractiveLesson>(),_=>throw ApiProblem.Invalid("Loại nội dung chưa được hỗ trợ.")};
         var title=value switch {DesignScenario s=>s.Title, ReviewCase r=>r.Title, ExerciseContent e=>e.Title,
-            InterviewPreset p=>p.Name, TopicInfo t=>t.Name, RoadmapTrack t=>t.Name,_=>""};
+            InterviewPreset p=>p.Name, TopicInfo t=>t.Name, RoadmapTrack t=>t.Name, InteractiveLesson l=>l.Title,_=>""};
         return new(kind,slug,version,title,value);
     }
     internal static void Audit(PracticeDb db,string actor,string action,string kind,string slug,int version,DateTimeOffset at)=>
@@ -141,7 +142,7 @@ internal sealed class Materials
             var version=checked(previous+1);
             try {
                 var obj=input.Content.Deserialize<JsonObject>(Strict)!;
-                var hasVersion=kind is "design" or "exercise" or "review";
+                var hasVersion=kind is "design" or "exercise" or "review" or "lesson";
                 obj[hasVersion?"slug":"id"]=slug;
                 if(hasVersion)obj["version"]=version;
                 var body=obj.ToJsonString();
@@ -186,6 +187,7 @@ internal sealed class Materials
         static bool List(string[]? s,int min,int max)=>s!=null&&s.Length>=min&&s.Length<=max&&s.All(x=>Text(x));
         static bool Examples(Example[]? xs)=>xs is {Length:>=1 and <=40}&&xs.All(x=>x!=null&&x.Input!=null&&x.Input.Length<=8000&&Text(x.Output,8000)&&Text(x.Explanation));
         if(!Text(i.Title,160))throw ApiProblem.Invalid("Cần tiêu đề từ 1 đến 160 ký tự.");
+        if(i.Content is InteractiveLesson lesson) { await Lessons.Validate(lesson,this,db,ct); return; }
         if (i.Content is ExerciseContent next)
         {
             var previous = await db.Materials.AsNoTracking().Where(r => r.Kind == i.Kind && r.Slug == i.Slug && r.Version < i.Version)

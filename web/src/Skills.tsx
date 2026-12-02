@@ -26,6 +26,7 @@ export function Skills(){
     <section className="panel content-panel stack"><Field label="Nhóm kỹ năng"><select value={topic} onChange={e=>setTopic(e.target.value)}>{tree.data?.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></Field>
       {tree.loading && <Loading/>}<Problem text={tree.error} retry={tree.reload}/>
       {current && <><h2>{current.name}</h2><p>{current.check}</p>
+        <Link className="text-link" href={'/bai-hoc?topic='+current.id}>Học theo nhóm kỹ năng này</Link>
         <p className="small muted">{current.nodes.filter(n=>n.verifiedDays>0).length}/{current.nodes.length} câu có bằng chứng độc lập hiện tại</p>
         {current.exercise && <Link className="text-link" href={'/'+current.exercise.kind+'/'+current.exercise.slug}>Bài áp dụng · {current.exercise.title}</Link>}
         {current.nodes.map(n=><details className="details" key={n.slug}><summary>{n.title} · {label('mastery',n.mastery??'new')}</summary>

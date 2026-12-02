@@ -1,5 +1,9 @@
 # Lộ trình biên tập V4
 
+## Bài học tương tác · 02/12/2026
+
+Thêm 30 bài học với các mục tiêu riêng về kiểu số, quyền sở hữu dữ liệu, comparer, validation, chuỗi, đa hình, LINQ, DI, async, EF Core, quyền tài nguyên, test và T-SQL. Mỗi bài trỏ tới code/câu kiểm tra/bài áp dụng có phiên bản; [manifest](docs/content/lessons-manifest.json) giữ hash và nguồn. Không tạo bản sao quiz key hoặc hệ thống tiến độ thứ hai. Mục tiêu tiếp theo là 10 mini project có tiêu chí nghiệm thu thực tế trong Phase 4; số câu và ma trận 1.000 bên dưới được giữ nguyên.
+
 ## Checkpoint 28/11/2026
 
 Đã đạt mốc Expanded: **500 câu song ngữ**, 80 C# gồm 30 debugging, 60 T-SQL, 40 code review, 30 system design, 25 project interview và 25 mock preset. Có 424 câu Intern–Junior; 370 câu có key trực tiếp và 130 câu viết có bài vận dụng riêng. Còn 500 câu để tới ma trận 1.000 bên dưới. [Kiểm định và số lượng trước/sau](CONTENT_QUALITY_REPORT.md).

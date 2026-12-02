@@ -2,10 +2,11 @@
 
 Ứng dụng luyện phỏng vấn cá nhân cho lập trình viên .NET, với 500 câu Việt–Anh, 11 chủ đề, 80 bài C# (gồm 30 debugging lab), 60 bài T-SQL, 40 tình huống code review, 30 đề thiết kế hệ thống, 25 tình huống dự án và 25 bộ phỏng vấn. Sau khi đăng ký, mở **Phiên học nhanh**, chọn 5, 10, 15 hoặc 30 phút, rồi nộp câu đầu tiên để bắt đầu lịch ôn cá nhân.
 
-Checkpoint V4 hoàn tất mở rộng nội dung Phase 1–2. Ba mươi interactive lessons, mười mini project và các phần AI/countdown/cá nhân hóa mở rộng là công việc tiếp theo trong [kế hoạch V4](UPGRADE_PLAN_V4.md).
+V4 đã thêm **30 bài học tương tác** trong menu **Bài học**, với bốn cách học và câu kiểm tra riêng dùng lịch ôn hiện có. Trạng thái nghiệm thu ở [báo cáo checkpoint](docs/qa/interactive-learning-20261202.md). Mười mini project và các phần AI/countdown/cá nhân hóa mở rộng là công việc tiếp theo trong [kế hoạch V4](UPGRADE_PLAN_V4.md).
 
 ## Học và theo dõi tiến độ
 
+- Bài học đi từ tiên quyết, cơ chế và ví dụ code đến câu tự kiểm tra riêng. Ôn nhanh ẩn phần giảng trước khi đối chiếu; đào sâu thêm cách kiểm chứng và nguồn Microsoft. Đọc không tăng mastery. Coding/SQL có tìm không dấu, lọc độ khó/kỹ năng/trạng thái và phân trang 9 bài; đường quay lại giữ bộ lọc.
 - Phiên học chốt danh sách slug/version. Chọn câu mới, câu đến hạn, câu làm sai, chủ đề yếu, câu trọng tâm, flashcard, trắc nghiệm, tự luận, đọc/tìm lỗi/so sánh code hoặc trả lời trong 60 giây. Máy chủ quản lý deadline của phiên mock.
 - Lịch ôn dùng biến thể SM-2 theo ngày địa phương, có xét độ khó, khoảng cách giữa lần ôn, kết quả khách quan, tự đánh giá, trợ giúp và nhận xét kỹ thuật AI nếu có. Có thể đặt ngày ôn thủ công và chuyển về lịch tự động bằng cách xóa ngày.
 - Sau khi nộp tự luận, làm bài vận dụng trước khi xem gợi ý, đáp án hoặc phản hồi AI để ghi nhận bằng chứng độc lập. Một lần đúng xác nhận phần kiến thức được hỏi. Mức thành thạo cần ba ngày kiểm chứng trong một chuỗi kéo dài ít nhất bảy ngày. Lượt sai, cần trợ giúp hoặc bằng chứng hết hạn khiến người học cần kiểm chứng lại. Ngày học của lượt mới được chốt theo múi giờ tại thời điểm nộp.

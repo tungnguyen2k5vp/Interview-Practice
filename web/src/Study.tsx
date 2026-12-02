@@ -16,11 +16,11 @@ type Item = { slug: string; version: number; title: string; minutes: number; top
 type Session = { id: string; mode: string; minutes: number; endedAt?: string; items: Item[];level?:string;
   coding?:{slug:string;version:number;submission?:string};codingResult?:{status:string;assisted:boolean} }
 
-export function StudyStart({ initial = 'new', concept }: { initial?: string; concept?: string|null }) {
+export function StudyStart({ initial = 'new', concept, initialTopic }: { initial?: string; concept?: string|null; initialTopic?:string|null }) {
   const { user } = useSession()
   const [mode, setMode] = useState(initial in studyModes ? initial : 'new')
   const [minutes, setMinutes] = useState(10)
-  const [topic, setTopic] = useState('')
+  const [topic, setTopic] = useState(initialTopic && Object.hasOwn(labels.topics,initialTopic)?initialTopic:'')
   const concepts = useResource<{id:string;name:string}[]>(concept ? '/concepts' : null)
   const requestId = useRef(crypto.randomUUID())
   const action = useAction()

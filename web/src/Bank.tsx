@@ -69,6 +69,7 @@ export function Bank({ params }: { params: URLSearchParams }) {
       {current && <Problem text={evidence.error} retry={evidence.reload}/>}
       {current && evidence.data && <p className="small muted">{evidence.data.verified}/{evidence.data.total} câu có bằng chứng độc lập hiện tại{typeof evidence.data.practical==='boolean' && (evidence.data.practical ? ' · Đã tự giải bài áp dụng' : ' · Chưa tự giải bài áp dụng')}</p>}
       {current && <div className="action-row">{current.prerequisites.map(id=><Link key={id} href={'/cau-hoi?concept='+id}>Tiên quyết · {concepts.data?.find(c=>c.id===id)?.name}</Link>)}
+        <Link href={'/bai-hoc?concept='+current.id}>Học khái niệm này</Link>
         <Link href={'/phien-hoc?mode=flashcard&concept='+current.id}>Ôn bằng flashcard</Link>
         {current.exercise && <Link href={'/'+current.exercise}>Làm bài áp dụng</Link>}
         {current.review && <Link href={'/thuc-hanh?mode=review&case='+current.review}>Luyện code review</Link>}</div>}

@@ -102,6 +102,7 @@ function ProjectInterview() {
   const [analyzed,setAnalyzed] = useState(false)
   const [filter,setFilter] = useState('')
   const [answers,setAnswers] = useState<Record<string,string>>({})
+  const [scenarioAnswers,setScenarioAnswers] = useState<Record<string,string>>({})
   const [step,setStep] = useState(0)
   const action = useAction()
   function reset() { setIndex(undefined); setSelected([]); setAnalyzed(false); setFilter(''); setAnswers({}); setStep(0) }
@@ -128,7 +129,7 @@ function ProjectInterview() {
       <option value="">Chọn tình huống</option>{scenarios.data?.map(s=><option key={s.slug} value={s.slug}>{s.title}</option>)}</select></Field>
       <Problem text={scenarios.error} retry={scenarios.reload}/>
       {selectedScenario && <div className="stack" key={scenario}><p>{selectedScenario.brief}</p><h3>{selectedScenario.prompt}</h3>
-        <Field label="Lập luận cho tình huống"><textarea rows={3} maxLength={6000} value={answers[scenario]??''} onChange={e=>setAnswers({...answers,[scenario]:e.target.value})}/></Field>
+        <Field label="Lập luận cho tình huống"><textarea rows={3} maxLength={6000} value={scenarioAnswers[scenario]??''} onChange={e=>setScenarioAnswers({...scenarioAnswers,[scenario]:e.target.value})}/></Field>
         <details className="details"><summary>Câu đào sâu và tiêu chí tự đối chiếu</summary><p>{selectedScenario.followUp}</p><p>{selectedScenario.rubric}</p></details>
         <ul>{selectedScenario.questions.map(q=><li key={q.slug}><Link href={'/cau-hoi/'+q.slug}>{q.title}</Link></li>)}</ul>
       </div>}</section>

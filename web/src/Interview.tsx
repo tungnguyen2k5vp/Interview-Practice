@@ -64,6 +64,9 @@ export function InterviewSetup({ params }: { params: URLSearchParams }) {
         setPreset(item.id);setTopics(null);setLevel(item.targetLevel??'');setMinutes(String(item.minutes??15));setCount('');startId.current=crypto.randomUUID()
       }}>{presets.data.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select></Field>}
       {current && <p>{current.description}</p>}
+      <div className="action-row"><Button tone="primary" disabled={!current || action.busy || automatic && !consent} onClick={start}>{action.busy ? 'Đang mở phiên…' : user ? 'Bắt đầu phỏng vấn' : 'Đăng nhập để bắt đầu'} <ArrowRight size={16} /></Button>
+        {automatic && !consent && <span className="small muted">Đồng ý gửi câu trả lời trong phần Chế độ luyện để bắt đầu phiên AI.</span>}</div>
+      <Problem text={action.error} />
     </section>
     <div className="setup-grid">
       <section className="panel content-panel stack">
@@ -96,8 +99,6 @@ export function InterviewSetup({ params }: { params: URLSearchParams }) {
             : 'Mỗi lần yêu cầu AI dùng một lượt. Khi hết lượt hoặc AI gián đoạn, phiên tiếp tục bằng bộ câu hỏi.'}</p>
         </> : <><p>{timed ? 'Luyện từ bộ câu hỏi biên soạn. Đồng hồ chạy liên tục và đáp án mở cuối phiên.' : 'Luyện từ bộ câu hỏi và câu đào sâu đã biên soạn. Bạn có thể xem gợi ý và tạm dừng.'}</p>
           <label className="check-chip"><input type="checkbox" checked={timed} onChange={e => setTimed(e.target.checked)} />Thi tính giờ, mở đáp án cuối phiên</label></>}
-        <Problem text={action.error} />
-        <Button tone="primary" disabled={!current || action.busy || automatic && !consent} onClick={start}>{action.busy ? 'Đang mở phiên…' : user ? 'Bắt đầu phỏng vấn' : 'Đăng nhập để bắt đầu'} <ArrowRight size={16} /></Button>
       </section>
     </div>
   </div>

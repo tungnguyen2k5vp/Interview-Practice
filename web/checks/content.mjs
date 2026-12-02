@@ -4,6 +4,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { sqlTypesV3 } from './sql-types-v3.mjs'
 import { sqlTypesV4 } from './sql-types-v4.mjs'
+import './lesson-content.mjs'
 
 const root = resolve(import.meta.dirname, '../..')
 const draftDirs = process.argv.flatMap((value,index)=>value==='--drafts'?[resolve(root,process.argv[index+1] ?? '')]:[])

@@ -1,4 +1,4 @@
-import {useRef,useState} from 'react'
+import {useEffect,useRef,useState} from 'react'
 import type {PointerEvent} from 'react'
 import {Download,Plus,Save,Trash2} from 'lucide-react'
 import {localGet,localSet,useResource} from './api'
@@ -48,6 +48,14 @@ function Board({scenario,owner}:{scenario:Scenario;owner:string}){
   const [assessment,setAssessment]=useState(false)
   const svg=useRef<SVGSVGElement>(null)
   const drag=useRef<{id:string;dx:number;dy:number}|null>(null)
+  useEffect(()=>{
+    const board=svg.current
+    if(!board)return
+    // SVG hit targets need a non-passive handler; blank canvas still pans normally.
+    const grab=(e:TouchEvent)=>{if(e.target instanceof Element&&e.target.closest('.part'))e.preventDefault()}
+    board.addEventListener('touchstart',grab,{passive:false})
+    return ()=>board.removeEventListener('touchstart',grab)
+  },[])
   const part=diagram.nodes.find(n=>n.id===selected)
   const targets=diagram.nodes.filter(n=>n.id!==selected && !diagram.flows.some(f=>f.from===selected && f.to===n.id))
   const target=targets.find(n=>n.id===destination)??targets[0]
@@ -70,6 +78,7 @@ function Board({scenario,owner}:{scenario:Scenario;owner:string}){
     const p=point(e),d=drag.current;drag.current=null
     if(p)edit(d.id,{x:clamp(p.x-d.dx,W-NW),y:clamp(p.y-d.dy,H-NH)})
   }
+  function cancelDrag(){if(drag.current){drag.current=null;update(diagram)}}
   function download(){
     if(!svg.current)return
     const xml=svg.current.cloneNode(true) as SVGSVGElement
@@ -91,7 +100,7 @@ function Board({scenario,owner}:{scenario:Scenario;owner:string}){
       <div className="design-scroll" tabIndex={0} role="region" aria-label="Vùng sơ đồ cuộn ngang"><svg className="design-board" viewBox={'0 0 '+W+' '+H} ref={svg} aria-label={'Sơ đồ '+scenario.title}
         onPointerMove={e=>{const d=drag.current,p=point(e);if(!d||!p)return
           setDiagram(old=>({...old,nodes:old.nodes.map(n=>n.id===d.id?{...n,x:clamp(p.x-d.dx,W-NW),y:clamp(p.y-d.dy,H-NH)}:n)}))}}
-        onPointerUp={finishDrag} onPointerCancel={()=>{if(drag.current){drag.current=null;update(diagram)}}}>
+        onPointerUp={finishDrag} onPointerCancel={cancelDrag} onLostPointerCapture={cancelDrag}>
         <title>Sơ đồ {scenario.title}</title><defs><marker id="flow-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path className="arrow" d="M0,0 L8,4 L0,8 Z"/></marker></defs>
         {diagram.flows.map(f=>{const a=diagram.nodes.find(n=>n.id===f.from)!,b=diagram.nodes.find(n=>n.id===f.to)!
           const dx=b.x-a.x,dy=b.y-a.y,scale=Math.min(NW/2/(Math.abs(dx)||0.001),NH/2/(Math.abs(dy)||0.001),0.5)
@@ -99,7 +108,7 @@ function Board({scenario,owner}:{scenario:Scenario;owner:string}){
           return <g key={a.id+b.id}><line className="flow" x1={x+dx*scale} y1={y+dy*scale} x2={b.x+NW/2-dx*scale} y2={b.y+NH/2-dy*scale} markerEnd="url(#flow-arrow)"/>
             <title>{f.label}</title></g>})}
         {diagram.nodes.map(n=><g key={n.id} transform={'translate('+n.x+' '+n.y+')'} className={'part'+(n.id===selected?' selected':'')} tabIndex={0} role="button"
-          aria-label={n.name+', '+n.kind+', vị trí '+n.x+', '+n.y} aria-pressed={n.id===selected} onFocus={()=>select(n.id)} onPointerDown={e=>{if(e.button!==0)return;const p=point(e);if(!p)return
+          aria-label={n.name+', '+n.kind+', vị trí '+n.x+', '+n.y} aria-pressed={n.id===selected} onFocus={()=>select(n.id)} onPointerDown={e=>{if(e.button!==0||!e.isPrimary)return;const p=point(e);if(!p)return
             e.currentTarget.setPointerCapture(e.pointerId);select(n.id);drag.current={id:n.id,dx:p.x-n.x,dy:p.y-n.y}}}
           onKeyDown={e=>{const delta:Record<string,[number,number]>={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}
             if(e.key==='Enter'||e.key===' '){e.preventDefault();select(n.id)}

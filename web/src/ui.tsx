@@ -123,7 +123,7 @@ export function Pagination({ page, size, total, change }: { page: number; size: 
 export function QuestionCard({ item, children, href = '/cau-hoi/' + item.slug }: { item: Card; children?: ReactNode; href?: string }) {
   return <article className="question-card panel">
     <div className="split"><Badge tone={item.topic}>{label('topics', item.topic)}</Badge><Difficulty value={item.difficulty} /></div>
-    <h3><Link href={href}>{item.title}</Link></h3>
+    <h2><Link href={href}>{item.title}</Link></h2>
     <div className="card-meta">
       <span>{label('format', item.format)}</span><span>{label('level', item.level)}</span>
       <span><Clock3 size={14} aria-hidden="true" />{item.minutes} phút</span>

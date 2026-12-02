@@ -1,0 +1,1495 @@
+[
+  {
+    "slug": "numeric-precision",
+    "version": 1,
+    "title": "Tính đúng với số nguyên và tiền",
+    "topic": "csharp",
+    "concept": null,
+    "minutes": 12,
+    "prerequisites": [],
+    "summary": "Chọn kiểu và thứ tự phép tính để phần lẻ hoặc miền giá trị không mất trước khi lưu kết quả.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "Kiểu của toán hạng quyết định cách phép tính chạy. Hai int chia cho nhau tạo thương nguyên, bỏ phần lẻ theo hướng về 0. Ép kết quả sang double không khôi phục được phần đã mất. Tương tự, nhân hai int có thể tràn trước khi gán vào long; cần mở rộng ít nhất một toán hạng trước phép nhân. checked giúp phát hiện tràn số nguyên, không tự làm phép tính chính xác hơn."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Khi tính giảm giá, xác định đơn vị tiền nhỏ nhất và thời điểm làm tròn. Với tiền dùng decimal hoặc số nguyên theo đơn vị nhỏ nhất, rồi làm tròn tại biên nghiệp vụ đã thống nhất. Thử số lẻ, giá trị sát giới hạn và giảm giá bằng 0 trước khi sửa công thức. Bài debug bên dưới kiểm tra lỗi chia quá sớm."
+      }
+    ],
+    "exampleKind": "question",
+    "example": {
+      "slug": "integer-division",
+      "version": 1
+    },
+    "check": {
+      "slug": "integer-widen-after",
+      "version": 1
+    },
+    "mistakes": [
+      "Ép kiểu sau phép tính rồi cho rằng đã giữ lại phần lẻ.",
+      "Dùng kiểu lớn cho biến nhận nhưng vẫn nhân hai toán hạng int."
+    ],
+    "exercise": {
+      "slug": "debug-discount-multiply-first",
+      "version": 1
+    },
+    "review": null,
+    "questions": [
+      {
+        "slug": "integer-widen-after",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/checked-and-unchecked",
+      "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/arithmetic-operators"
+    ]
+  },
+  {
+    "slug": "copy-ownership",
+    "version": 1,
+    "title": "Sao chép dữ liệu và quyền sở hữu",
+    "topic": "csharp",
+    "concept": null,
+    "minutes": 12,
+    "prerequisites": [],
+    "summary": "Phân biệt bản sao container với bản sao của từng đối tượng bên trong.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "Biến tham chiếu trỏ tới một đối tượng. Gán biến chỉ sao chép tham chiếu, nên hai biến có thể sửa cùng dữ liệu. Lát cắt của array tạo array mới; nếu phần tử là đối tượng thì các tham chiếu phần tử vẫn dùng chung. record với with cũng sao chép nông. Quyền sở hữu trả lời câu hỏi ai được phép sửa đối tượng và trong khoảng thời gian nào."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Khi mở bản nháp đơn hàng, quyết định những trường nào được phép tách biệt với bản gốc. Với phần tử mutable, sao chép danh sách chưa đủ: cần sao chép những phần tử sẽ sửa hoặc dùng mô hình bất biến. Kiểm tra bằng cách sửa bản nháp rồi đọc lại bản gốc, thay vì chỉ so tham chiếu của hai danh sách."
+      }
+    ],
+    "exampleKind": "question",
+    "example": {
+      "slug": "array-range-copy",
+      "version": 1
+    },
+    "check": {
+      "slug": "oop-record-with-shallow-reference",
+      "version": 1
+    },
+    "mistakes": [
+      "Đồng nhất readonly với bất biến sâu.",
+      "Kiểm tra hai list khác nhau nhưng không kiểm tra phần tử đang dùng chung."
+    ],
+    "exercise": {
+      "slug": "debug-frozen-ready-list",
+      "version": 1
+    },
+    "review": {
+      "slug": "review-list-shallow-edit",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "oop-record-with-shallow-reference",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record",
+      "https://learn.microsoft.com/en-us/dotnet/csharp/tutorials/ranges-indexes"
+    ]
+  },
+  {
+    "slug": "dictionary-identity",
+    "version": 1,
+    "title": "Khóa và quy tắc so sánh Dictionary",
+    "topic": "csharp",
+    "concept": null,
+    "minutes": 12,
+    "prerequisites": [],
+    "summary": "Định nghĩa khi nào hai khóa đại diện cho cùng một mã nghiệp vụ.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "Dictionary dùng equality comparer để tìm khóa, kết hợp hash và phép so bằng. Quy tắc ấy phải nhất quán trong toàn bộ vòng đời khóa. Với mã máy không phụ thuộc ngôn ngữ, chọn Ordinal hoặc OrdinalIgnoreCase theo hợp đồng. TryAdd trả false khi khóa đã tồn tại và giữ giá trị cũ; gán qua indexer có ý nghĩa cập nhật khác."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Nếu mã thiết bị không phân biệt hoa thường, đặt comparer ngay lúc tạo bảng tra. Kiểm tra mã khác casing, mã lặp và quy tắc chọn bản đầu hoặc bản cuối. Không sửa thuộc tính tham gia Equals/GetHashCode sau khi đưa object vào dictionary; việc đó làm đối tượng nằm sai bucket so với hash mới."
+      }
+    ],
+    "exampleKind": "question",
+    "example": {
+      "slug": "ordinal-key-lookup",
+      "version": 1
+    },
+    "check": {
+      "slug": "dict-tryadd-original",
+      "version": 1
+    },
+    "mistakes": [
+      "Chuẩn hóa casing ở một đường ghi nhưng quên đường đọc.",
+      "Cho rằng TryAdd sẽ cập nhật giá trị hiện có."
+    ],
+    "exercise": {
+      "slug": "debug-device-code-comparer",
+      "version": 1
+    },
+    "review": {
+      "slug": "review-dictionary-mutable-key",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "dict-tryadd-original",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2?view=net-10.0",
+      "https://learn.microsoft.com/en-us/dotnet/api/system.stringcomparer.ordinalignorecase"
+    ]
+  },
+  {
+    "slug": "boundary-validation",
+    "version": 1,
+    "title": "Parse dữ liệu và kiểm tra miền hợp lệ",
+    "topic": "csharp",
+    "concept": null,
+    "minutes": 12,
+    "prerequisites": [],
+    "summary": "Tách việc đọc được cú pháp khỏi việc giá trị có được nghiệp vụ chấp nhận hay không.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "TryParse trả bool để báo chuyển đổi có thành công. Giá trị out bằng 0 không chứng minh đầu vào hợp lệ, vì parse thất bại cũng có thể trả default. Với enum, chuỗi số có thể parse được dù không có tên tương ứng. Vì vậy cần kiểm tra cả kết quả parse và miền giá trị được phép; với Flags thì kiểm tra các bit được hỗ trợ theo hợp đồng."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Tại biên API hoặc nhập file, xác định độ dài, định dạng, miền giá trị và quy tắc khoảng trắng. Không nhận một phần dữ liệu rồi bỏ qua phần sai ở cuối. Bài giải mã hex yêu cầu kiểm tra toàn bộ đầu vào trước khi trả kết quả; dùng ca có tiền tố đúng nhưng ký tự cuối sai để bắt lỗi nhận một phần."
+      }
+    ],
+    "exampleKind": "question",
+    "example": {
+      "slug": "tryparse-zero",
+      "version": 1
+    },
+    "check": {
+      "slug": "enum-tryparse-undefined-number",
+      "version": 1
+    },
+    "mistakes": [
+      "Dùng giá trị out để suy ra trạng thái parse.",
+      "Đồng nhất enum parse thành công với quyền nghiệp vụ hợp lệ."
+    ],
+    "exercise": {
+      "slug": "hex-bytes-validate-completely",
+      "version": 1
+    },
+    "review": null,
+    "questions": [
+      {
+        "slug": "enum-tryparse-undefined-number",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/dotnet/api/system.enum.tryparse?view=net-10.0",
+      "https://learn.microsoft.com/en-us/dotnet/api/system.int32.tryparse"
+    ]
+  },
+  {
+    "slug": "text-units",
+    "version": 1,
+    "title": "Chuỗi, ký tự và số byte UTF-8",
+    "topic": "csharp",
+    "concept": null,
+    "minutes": 12,
+    "prerequisites": [],
+    "summary": "Chọn đúng đơn vị khi giới hạn độ dài hoặc cắt nội dung người dùng.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "string của .NET là chuỗi code unit UTF-16. Length không phải số byte UTF-8 và cũng không luôn là số ký tự người dùng nhìn thấy. Một emoji có thể cần nhiều code unit; một ký tự hiển thị có thể gồm nhiều code point. PadLeft chỉ thêm đệm cho độ rộng tối thiểu, không cắt chuỗi dài hơn yêu cầu."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Nếu đối tác giới hạn payload theo byte, dùng phép đo theo encoding được yêu cầu. Nếu cắt văn bản hiển thị, cần giữ biên grapheme thay vì cắt giữa surrogate pair. Nêu rõ hợp đồng đang đo đơn vị nào và thử văn bản có dấu, emoji, chuỗi rỗng và chuỗi dài hơn ngưỡng."
+      }
+    ],
+    "exampleKind": "question",
+    "example": {
+      "slug": "string-utf16-surrogate-length",
+      "version": 1
+    },
+    "check": {
+      "slug": "string-padleft-no-truncate",
+      "version": 1
+    },
+    "mistakes": [
+      "Dùng string.Length làm ngân sách byte.",
+      "Dùng hàm đệm như một cách cắt dữ liệu."
+    ],
+    "exercise": {
+      "slug": "debug-utf8-budget-not-charcount",
+      "version": 1
+    },
+    "review": null,
+    "questions": [
+      {
+        "slug": "string-padleft-no-truncate",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/dotnet/api/system.string.padleft?view=net-10.0",
+      "https://learn.microsoft.com/en-us/dotnet/api/system.string.length?view=net-10.0"
+    ]
+  },
+  {
+    "slug": "dispatch-contracts",
+    "version": 1,
+    "title": "Đa hình và hợp đồng kiểu",
+    "topic": "oop",
+    "concept": null,
+    "minutes": 12,
+    "prerequisites": [
+      "copy-ownership"
+    ],
+    "summary": "Dự đoán phương thức được gọi dựa trên virtual dispatch và kiểu khai báo.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "override thay hành vi của thành viên virtual và được chọn theo kiểu thực tế của đối tượng. new ẩn một thành viên: lời gọi phụ thuộc kiểu mà biểu thức đang được nhìn qua. Hai cơ chế phục vụ những hợp đồng khác nhau. Một interface xác định điều bên gọi có thể yêu cầu, còn cách tổ chức implementation cần bảo toàn ý nghĩa của hợp đồng ấy."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Khi một báo cáo vừa đọc dữ liệu, tính toán và xuất file, thử xác định phần thay đổi độc lập và dependency cần thay trong test. Tách tại ranh giới có nhu cầu thực tế; không tạo interface cho mọi class. Dùng ví dụ qua biến kiểu cha để giải thích vì sao một thay đổi từ new sang override có thể đổi hành vi."
+      }
+    ],
+    "exampleKind": "question",
+    "example": {
+      "slug": "oop-new-hides-static-selection",
+      "version": 1
+    },
+    "check": {
+      "slug": "oop-virtual-base-reference",
+      "version": 1
+    },
+    "mistakes": [
+      "Cho rằng new và override chỉ khác cách viết.",
+      "Tạo nhiều lớp mà không giảm trách nhiệm hoặc làm rõ hợp đồng."
+    ],
+    "exercise": null,
+    "review": {
+      "slug": "report-responsibilities",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "oop-virtual-base-reference",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/polymorphism",
+      "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/new-modifier"
+    ]
+  },
+  {
+    "slug": "deferred-enumeration",
+    "version": 1,
+    "title": "LINQ chạy khi nào?",
+    "topic": "linq",
+    "concept": "collections",
+    "minutes": 12,
+    "prerequisites": [
+      "copy-ownership"
+    ],
+    "summary": "Phân biệt việc xây truy vấn với thời điểm duyệt và chụp dữ liệu.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "Nhiều toán tử LINQ trả một mô tả truy vấn và chỉ đọc nguồn khi được duyệt. Duyệt lại có thể chạy lại công việc, nhận dữ liệu mới hoặc lặp side effect. ToList thực thi và chụp các phần tử tại thời điểm đó, nhưng bản chụp vẫn có thể giữ tham chiếu tới object mutable. Cần xem nguồn là dữ liệu trong bộ nhớ hay một provider truy vấn."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Với báo cáo cần cùng một tập khách hàng cho cả đếm và xuất, xác định yêu cầu nhất quán trước. Materialize một lần nếu cần snapshot và kích thước cho phép; nếu không, thiết kế một lượt duyệt hoặc truy vấn tổng hợp riêng có mục đích rõ. Đo số lần đọc nguồn thay vì đoán từ cú pháp LINQ."
+      }
+    ],
+    "exampleKind": "review",
+    "example": {
+      "slug": "repeated-enumeration",
+      "version": 1
+    },
+    "check": {
+      "slug": "deferred-execution",
+      "version": 1
+    },
+    "mistakes": [
+      "Đếm rồi foreach trên nguồn đắt mà không nhận ra hai lần duyệt.",
+      "Dùng ToList ở mọi chỗ mà không xét bộ nhớ và ranh giới snapshot."
+    ],
+    "exercise": {
+      "slug": "debug-frozen-ready-list",
+      "version": 1
+    },
+    "review": {
+      "slug": "repeated-enumeration",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "deferred-execution",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/dotnet/csharp/linq/"
+    ]
+  },
+  {
+    "slug": "empty-sequences",
+    "version": 1,
+    "title": "Tập rỗng và điều kiện tất cả",
+    "topic": "linq",
+    "concept": "collections",
+    "minutes": 12,
+    "prerequisites": [
+      "deferred-enumeration"
+    ],
+    "summary": "Viết điều kiện đúng cả khi chưa có phần tử nào.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "Any trên tập rỗng là false; All trên tập rỗng là true vì không có phần tử vi phạm. Điều này đúng về logic nhưng có thể khác luật nghiệp vụ yêu cầu ít nhất một người duyệt. Aggregate có seed trả seed khi tập rỗng, trong khi overload không seed cần một phần tử khởi đầu. Hãy đọc đúng overload thay vì dựa vào tên hàm."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Một hồ sơ chỉ được duyệt khi có người phê duyệt và tất cả đều đồng ý: hai điều kiện này cần được thể hiện riêng. Thử tập rỗng, một người từ chối, một người đồng ý và nhiều người trái ý. Với tổng tồn kho dùng seed 0, hãy giải thích vì sao 0 là phần tử trung hòa phù hợp."
+      }
+    ],
+    "exampleKind": "question",
+    "example": {
+      "slug": "linq-any-empty",
+      "version": 1
+    },
+    "check": {
+      "slug": "linq-aggregate-seed-empty",
+      "version": 1
+    },
+    "mistakes": [
+      "Bỏ qua yêu cầu tồn tại khi dùng All.",
+      "Đổi overload Aggregate mà không thêm ca tập rỗng."
+    ],
+    "exercise": null,
+    "review": {
+      "slug": "review-approval-all-empty",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "linq-aggregate-seed-empty",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.aggregate?view=net-10.0",
+      "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.all"
+    ]
+  },
+  {
+    "slug": "stable-ordering",
+    "version": 1,
+    "title": "Thứ tự ổn định và khóa phụ",
+    "topic": "linq",
+    "concept": "collections",
+    "minutes": 12,
+    "prerequisites": [
+      "deferred-enumeration"
+    ],
+    "summary": "Giữ khóa chính khi bổ sung tiêu chí sắp xếp và xử lý trường hợp bằng nhau.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "OrderBy bắt đầu một thứ tự chính. ThenBy bổ sung khóa cho các phần tử bằng nhau theo các khóa trước. Gọi OrderBy lần nữa thiết lập thứ tự chính mới. Tính ổn định của LINQ to Objects không thay thế được một khóa duy nhất khi dữ liệu được phân trang hoặc đến từ database."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Danh sách phiếu có thể sắp theo ưu tiên, sau đó ngày tạo và ID. Viết rõ chiều tăng giảm của từng khóa, rồi thử nhiều phiếu cùng ưu tiên và cùng thời điểm. Trong SQL, luôn khai báo ORDER BY phù hợp: thứ tự lưu trữ hoặc index đang có không phải hợp đồng của kết quả."
+      }
+    ],
+    "exampleKind": "question",
+    "example": {
+      "slug": "linq-order-tiebreak",
+      "version": 1
+    },
+    "check": {
+      "slug": "linq-orderby-replaces-primary",
+      "version": 1
+    },
+    "mistakes": [
+      "Dùng OrderBy thứ hai để thêm khóa phụ.",
+      "Thấy một lần chạy đúng rồi bỏ qua các giá trị đồng hạng."
+    ],
+    "exercise": null,
+    "review": {
+      "slug": "review-secondary-sort",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "linq-orderby-replaces-primary",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.orderby?view=net-10.0",
+      "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.thenby"
+    ]
+  },
+  {
+    "slug": "grouping-revisions",
+    "version": 1,
+    "title": "Gom nhóm và chọn bản cập nhật",
+    "topic": "linq",
+    "concept": "collections",
+    "minutes": 12,
+    "prerequisites": [
+      "dictionary-identity"
+    ],
+    "summary": "Tách quy tắc gom cùng đối tượng khỏi quy tắc chọn một bản ghi trong nhóm.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "GroupBy dùng comparer để quyết định các khóa thuộc cùng nhóm. Sau khi nhóm, việc chọn phần tử mới nhất cần tiêu chí như revision hoặc thời điểm, kèm quy tắc khi bằng nhau. MaxBy chọn theo một khóa cực đại; nếu nghiệp vụ yêu cầu bản cuối khi trùng revision thì cần diễn đạt quy tắc đó rõ ràng thay vì ngầm dựa vào thứ tự nguồn."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Khi đối soát nhiều dòng cho cùng tài khoản, thống nhất mã tài khoản có phân biệt casing không, dòng là snapshot hay biến động và tổng được tính theo đơn vị nào. Kiểm tra tài khoản lặp, không có giao dịch và revision trùng. Không lấy một dòng bất kỳ rồi gọi đó là trạng thái hiện tại."
+      }
+    ],
+    "exampleKind": "question",
+    "example": {
+      "slug": "linq-groupby-comparer-first-key",
+      "version": 1
+    },
+    "check": {
+      "slug": "linq-maxby-revision",
+      "version": 1
+    },
+    "mistakes": [
+      "Đổi comparer ở bước tra cứu nhưng giữ GroupBy mặc định.",
+      "Không xác định cách xử lý hai bản có cùng revision."
+    ],
+    "exercise": {
+      "slug": "reconcile-balances",
+      "version": 1
+    },
+    "review": null,
+    "questions": [
+      {
+        "slug": "linq-maxby-revision",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.maxby",
+      "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.groupby?view=net-10.0"
+    ]
+  },
+  {
+    "slug": "dependency-lifetimes",
+    "version": 1,
+    "title": "DI: dependency sống trong bao lâu?",
+    "topic": "aspnet",
+    "concept": "di",
+    "minutes": 12,
+    "prerequisites": [
+      "dispatch-contracts"
+    ],
+    "summary": "Hiểu Transient, Scoped và Singleton qua ranh giới một request hoặc một công việc nền.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "Container tạo dependency theo lifetime đã đăng ký. Transient thường được tạo mỗi lần resolve; Scoped dùng chung trong một scope; Singleton dùng chung trong container. Lifetime không tự bảo đảm thread safety. Một singleton giữ scoped service có thể kéo dài đối tượng vượt scope dự kiến, đặc biệt nguy hiểm với DbContext."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "BackgroundService thường sống lâu. Nếu mỗi job cần DbContext, tạo scope cho từng đơn vị công việc bằng IServiceScopeFactory, resolve dependency bên trong và dispose scope khi hoàn tất. Không giữ dependency ấy vào field cho job sau. Khi giải thích DI, nêu ai tạo, ai sở hữu và ai giải phóng đối tượng."
+      }
+    ],
+    "exampleKind": "question",
+    "example": {
+      "slug": "di-lifetimes",
+      "version": 1
+    },
+    "check": {
+      "slug": "di-scope-worker",
+      "version": 1
+    },
+    "mistakes": [
+      "Cho rằng singleton mặc định an toàn khi có nhiều request.",
+      "Resolve scoped service từ root rồi giữ suốt đời ứng dụng."
+    ],
+    "exercise": null,
+    "review": {
+      "slug": "scope-worker",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "di-scope-worker",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/dotnet/core/extensions/scoped-service",
+      "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0"
+    ]
+  },
+  {
+    "slug": "await-ownership",
+    "version": 1,
+    "title": "async/await và trách nhiệm chờ",
+    "topic": "linq",
+    "concept": "async",
+    "minutes": 12,
+    "prerequisites": [],
+    "summary": "Theo dõi vòng đời của thao tác bất đồng bộ để không báo thành công khi việc còn chưa xong.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "Task đại diện cho một thao tác có thể chưa hoàn tất. await tạm nhường quyền trong phương thức, rồi tiếp tục khi task xong và truyền lỗi theo luồng gọi. Với I/O, await không có nghĩa luôn tạo thêm thread. Nếu bỏ task mà không có cơ chế sở hữu, caller có thể mất lỗi, hủy hoặc kết quả công việc."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Một endpoint gửi thư xác nhận phải chọn rõ: chờ gửi xong trước phản hồi, hoặc lưu công việc vào hàng đợi bền vững và phản hồi theo hợp đồng đó. Không thay quyết định này bằng fire-and-forget giữ request-scoped dependency. Kiểm tra task lỗi và thời điểm request kết thúc, không chỉ ca gửi thành công."
+      }
+    ],
+    "exampleKind": "review",
+    "example": {
+      "slug": "await-handler",
+      "version": 1
+    },
+    "check": {
+      "slug": "async-io",
+      "version": 1
+    },
+    "mistakes": [
+      "Bỏ await để endpoint có vẻ nhanh hơn.",
+      "Cho rằng Task.Run làm I/O tự nhiên nhanh hơn hoặc bền vững hơn."
+    ],
+    "exercise": null,
+    "review": {
+      "slug": "await-handler",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "async-io",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/"
+    ]
+  },
+  {
+    "slug": "task-coordination",
+    "version": 1,
+    "title": "Phối hợp task và xử lý lỗi",
+    "topic": "linq",
+    "concept": "async",
+    "minutes": 12,
+    "prerequisites": [
+      "await-ownership"
+    ],
+    "summary": "Phân biệt task hoàn tất đầu tiên với thao tác thành công đầu tiên.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "WhenAny hoàn tất khi có một task con kết thúc, kể cả task đó faulted hoặc canceled. Cần await task được trả về để nhận kết quả hoặc lỗi của nó. WhenAll chờ toàn bộ task kết thúc; nếu có lỗi thì task tổng faulted, còn chỉ có hủy mà không có lỗi thì canceled. Các task còn lại không tự bị hủy khi một task về trước."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Khi đọc song song hai dịch vụ, quyết định có cần đủ hai kết quả hay chỉ một kết quả hợp lệ. Quy định timeout và cách quan sát task còn lại. Nếu cần chẩn đoán nhiều lỗi, giữ tham chiếu task tổng để đọc thông tin lỗi phù hợp, thay vì suy ra mọi lỗi từ một exception được await ném ra."
+      }
+    ],
+    "exampleKind": "question",
+    "example": {
+      "slug": "whenany-faulted-winner",
+      "version": 1
+    },
+    "check": {
+      "slug": "whenall-fault-precedence",
+      "version": 1
+    },
+    "mistakes": [
+      "Đọc WhenAny như first-success.",
+      "Bỏ các task còn lại và không quan sát lỗi của chúng."
+    ],
+    "exercise": null,
+    "review": {
+      "slug": "await-handler",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "whenall-fault-precedence",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task.whenall?view=net-10.0",
+      "https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task.whenany?view=net-10.0"
+    ]
+  },
+  {
+    "slug": "cooperative-cancellation",
+    "version": 1,
+    "title": "Hủy có hợp tác và cleanup",
+    "topic": "linq",
+    "concept": "async",
+    "minutes": 12,
+    "prerequisites": [
+      "await-ownership"
+    ],
+    "summary": "Truyền yêu cầu hủy tới đúng công việc và giải phóng tài nguyên khi dừng.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "CancellationToken là tín hiệu hợp tác, không phải lệnh cưỡng chế dừng thread. Thao tác cần nhận token và kiểm tra nó tại điểm phù hợp. Linked token source cho phép kết hợp các nguồn hủy, nhưng hủy linked source không hủy ngược các nguồn cha. Dispose token source giải phóng đăng ký; nó không có nghĩa đã hoàn tất mọi task."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Báo cáo dài nên nhận token từ request và truyền tiếp xuống truy vấn, HTTP client hoặc vòng lặp. Phân biệt khách hủy với lỗi hệ thống khi ghi log. Đặt cleanup trong finally hoặc dùng using/await using, rồi kiểm tra hủy trước khi bắt đầu lẫn giữa chừng."
+      }
+    ],
+    "exampleKind": "question",
+    "example": {
+      "slug": "linked-cancel-direction",
+      "version": 1
+    },
+    "check": {
+      "slug": "cancellation",
+      "version": 1
+    },
+    "mistakes": [
+      "Chỉ truyền token vào lớp đầu mà bỏ qua tầng I/O.",
+      "Nuốt mọi OperationCanceledException và ghi nhận như thành công."
+    ],
+    "exercise": null,
+    "review": {
+      "slug": "request-cancel",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "cancellation",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/",
+      "https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtokensource.createlinkedtokensource?view=net-10.0"
+    ]
+  },
+  {
+    "slug": "semaphore-leases",
+    "version": 1,
+    "title": "Semaphore: chỉ trả lượt đã lấy",
+    "topic": "linq",
+    "concept": "async",
+    "minutes": 12,
+    "prerequisites": [
+      "cooperative-cancellation"
+    ],
+    "summary": "Giới hạn số thao tác đồng thời mà không làm tăng nhầm số permit.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "SemaphoreSlim quản lý số lượt được phép vào vùng xử lý. WaitAsync có timeout có thể trả false; khi đó chưa có permit để trả. Nếu token hủy trước khi lấy được lượt, cũng không được Release. Phần finally trả permit cần nằm sau bước lấy thành công, hoặc được bảo vệ bởi cờ sở hữu lượt."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Với giới hạn tải dịch vụ đối tác, kiểm tra ba đường: lấy được lượt và thành công, lấy được rồi lỗi, chưa lấy được vì timeout hoặc hủy. Semaphore trong một process không phải khóa phân tán và không giải quyết race trong database. Chọn công cụ theo phạm vi tài nguyên cần bảo vệ."
+      }
+    ],
+    "exampleKind": "question",
+    "example": {
+      "slug": "semaphore-timeout-no-permit",
+      "version": 1
+    },
+    "check": {
+      "slug": "semaphore-release",
+      "version": 1
+    },
+    "mistakes": [
+      "Release vô điều kiện trong finally bao quanh cả bước chờ.",
+      "Dùng semaphore trong API để khẳng định mọi instance không thể ghi chồng."
+    ],
+    "exercise": null,
+    "review": {
+      "slug": "review-semaphore-release-without-lease",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "semaphore-release",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/dotnet/api/system.threading.semaphoreslim.waitasync",
+      "https://learn.microsoft.com/en-us/dotnet/api/system.threading.semaphoreslim.waitasync?view=net-10.0"
+    ]
+  },
+  {
+    "slug": "ef-tracking-basics",
+    "version": 1,
+    "title": "EF Core: đọc, theo dõi và lưu",
+    "topic": "efcore",
+    "concept": "ef-tracking",
+    "minutes": 12,
+    "prerequisites": [
+      "dependency-lifetimes"
+    ],
+    "summary": "Hiểu khi nào EF Core biết đối tượng đã thay đổi và khi nào cần truy vấn chỉ đọc.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "DbContext theo dõi entity để phát hiện thay đổi và tạo lệnh ghi khi SaveChanges. AsNoTracking phù hợp nhiều đường đọc nhưng không tự ghi thay đổi sau đó. Identity resolution quyết định việc các hàng cùng khóa có dùng lại cùng instance hay không. AsNoTrackingWithIdentityResolution có nhận diện trong kết quả mà không biến chúng thành tracked entity của context."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Đường sửa dữ liệu nên xác định entity được tải vào context nào, các trường nào được phép sửa và lúc nào lưu. Đừng Attach cả graph từ client rồi đánh dấu mọi thuộc tính modified nếu chưa kiểm tra quyền và trạng thái. Khi xóa collection trong context mới, cần biết quan hệ nào thực sự đã được tải và tracked."
+      }
+    ],
+    "exampleKind": "review",
+    "example": {
+      "slug": "review-untracked-rename",
+      "version": 1
+    },
+    "check": {
+      "slug": "ef-identity-resolution",
+      "version": 1
+    },
+    "mistakes": [
+      "Sửa object no-tracking rồi chỉ gọi SaveChanges.",
+      "Đồng nhất nhận diện instance với việc theo dõi thay đổi để ghi."
+    ],
+    "exercise": null,
+    "review": {
+      "slug": "review-ef-collection-clear",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "ef-identity-resolution",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/ef/core/querying/tracking"
+    ]
+  },
+  {
+    "slug": "ef-atomic-save",
+    "version": 1,
+    "title": "SaveChanges và biên giao dịch",
+    "topic": "efcore",
+    "concept": "transactions",
+    "minutes": 12,
+    "prerequisites": [
+      "ef-tracking-basics"
+    ],
+    "summary": "Nhóm các thay đổi phải cùng thành công vào một biên nhất quán.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "Với provider hỗ trợ transaction, một lần SaveChanges thường được bọc giao dịch để các thay đổi trong lần lưu cùng thành công hoặc cùng rollback. Hai lần SaveChanges độc lập có thể để lại trạng thái trung gian nếu lần sau lỗi. Một transaction database cũng không tự bao gồm lời gọi HTTP hoặc gửi message bên ngoài."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Khi chuyển số dư, ghi ledger và cập nhật số dư cần bảo toàn invariant cùng nhau. Nếu buộc có nhiều lần lưu, xác định transaction rõ ràng và cách retry toàn bộ đơn vị công việc. Không giữ transaction trong lúc người dùng suy nghĩ hoặc chờ dịch vụ ngoài mà chưa xét khóa và thời gian chờ."
+      }
+    ],
+    "exampleKind": "review",
+    "example": {
+      "slug": "split-commit",
+      "version": 1
+    },
+    "check": {
+      "slug": "ef-single-roundtrip",
+      "version": 1
+    },
+    "mistakes": [
+      "Cho rằng cùng một DbContext đồng nghĩa mọi lần lưu cùng một transaction.",
+      "Phát sự kiện bên ngoài trước khi dữ liệu commit."
+    ],
+    "exercise": null,
+    "review": {
+      "slug": "split-commit",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "ef-single-roundtrip",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/ef/core/saving/transactions"
+    ]
+  },
+  {
+    "slug": "optimistic-updates",
+    "version": 1,
+    "title": "Phát hiện cập nhật chồng",
+    "topic": "efcore",
+    "concept": "http-validation",
+    "minutes": 12,
+    "prerequisites": [
+      "ef-tracking-basics"
+    ],
+    "summary": "Ngăn bản sửa cũ ghi đè dữ liệu mới mà không báo xung đột.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "Optimistic concurrency kiểm tra một token hoặc phiên bản khi ghi. Nếu bản ghi đã đổi từ lúc đọc, điều kiện update không còn khớp và ứng dụng phải xử lý xung đột. Kiểm tra còn chỗ rồi update ở hai câu lệnh riêng vẫn có race. Cần đưa invariant vào thao tác ghi nguyên tử, constraint hoặc biên khóa phù hợp."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Khi hai người giữ chỗ cuối cùng, viết trước kết quả hợp lệ cho từng request. Với sửa tài liệu, có thể dùng If-Match ở biên HTTP và token tại tầng lưu trữ. Khi xung đột, trả thông tin có thể phục hồi và yêu cầu đọc lại; không retry mù bản dữ liệu cũ để ghi đè."
+      }
+    ],
+    "exampleKind": "review",
+    "example": {
+      "slug": "reservation-race",
+      "version": 1
+    },
+    "check": {
+      "slug": "optimistic-concurrency",
+      "version": 1
+    },
+    "mistakes": [
+      "Kiểm tra trước rồi cho rằng điều kiện không thể đổi.",
+      "Tự động retry mọi xung đột mà không xem lại ý định người dùng."
+    ],
+    "exercise": null,
+    "review": {
+      "slug": "reservation-race",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "optimistic-concurrency",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/ef/core/"
+    ]
+  },
+  {
+    "slug": "api-validation",
+    "version": 1,
+    "title": "Validation tại biên API",
+    "topic": "aspnet",
+    "concept": null,
+    "minutes": 12,
+    "prerequisites": [
+      "boundary-validation"
+    ],
+    "summary": "Đặt kiểm tra đầu vào ở nơi mọi caller đều đi qua và giữ hợp đồng lỗi rõ ràng.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "Model binding chuyển dữ liệu request thành tham số hoặc DTO. Validation kiểm tra các quy tắc khai báo; với controller có ApiController, model state không hợp lệ có thể trả 400 trước action. Điều đó không thay thế kiểm tra nghiệp vụ như tồn kho còn đủ tại thời điểm ghi. Route constraint chủ yếu chọn route, không phải toàn bộ validation của API."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Đối với số lượng đặt hàng, kiểm tra cú pháp, giới hạn nhỏ nhất/lớn nhất và invariant khi ghi. Không chỉ đặt min trên ô nhập của frontend. Khi đổi tên query parameter hoặc DTO, xem client cũ và test hợp đồng. Trả lỗi có cấu trúc để client chỉ đúng trường cần sửa."
+      }
+    ],
+    "exampleKind": "review",
+    "example": {
+      "slug": "qty-validation",
+      "version": 1
+    },
+    "check": {
+      "slug": "aspnet-apicontroller-modelstate",
+      "version": 1
+    },
+    "mistakes": [
+      "Chỉ validate ở giao diện.",
+      "Cho rằng annotation xử lý được race hoặc quyền trên tài nguyên."
+    ],
+    "exercise": null,
+    "review": {
+      "slug": "search-binding",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "aspnet-apicontroller-modelstate",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-10.0#automatic-http-400-responses"
+    ]
+  },
+  {
+    "slug": "resource-authorization",
+    "version": 1,
+    "title": "Quyền truy cập theo tài nguyên",
+    "topic": "aspnet",
+    "concept": null,
+    "minutes": 12,
+    "prerequisites": [
+      "api-validation"
+    ],
+    "summary": "Kiểm tra người dùng được làm gì với đúng tài nguyên đang yêu cầu.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "Authentication xác định danh tính; authorization kiểm tra quyền. Có token hợp lệ chưa đủ để đọc mọi hóa đơn. Truy vấn hoặc kiểm tra quyền phải gắn owner/tenant của tài nguyên với user hiện tại. CORS là quy tắc của trình duyệt cho truy cập khác origin, không ngăn một client trực tiếp gọi API."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Với đường sửa hồ sơ, chỉ nhận các trường người dùng được sửa; không bind role hoặc owner từ request vào entity. Kiểm thử bằng hai tài khoản, thử đọc và ghi ID của nhau. Kể cả endpoint tải file hoặc lịch sử cũng phải kiểm tra owner, và phản hồi không được tiết lộ dữ liệu của tài khoản khác."
+      }
+    ],
+    "exampleKind": "review",
+    "example": {
+      "slug": "invoice-owner",
+      "version": 1
+    },
+    "check": {
+      "slug": "aspnet-cors-not-authorize",
+      "version": 1
+    },
+    "mistakes": [
+      "Tin rằng bật CORS đã bảo vệ dữ liệu.",
+      "Cho client quyết định userId hoặc quyền quản trị trong DTO cập nhật."
+    ],
+    "exercise": null,
+    "review": {
+      "slug": "review-profile-privilege-field",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "aspnet-cors-not-authorize",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/aspnet/core/security/cors?view=aspnetcore-10.0"
+    ]
+  },
+  {
+    "slug": "testing-boundaries",
+    "version": 1,
+    "title": "Chọn unit test hay integration test",
+    "topic": "testing",
+    "concept": "tests",
+    "minutes": 12,
+    "prerequisites": [],
+    "summary": "Chọn phạm vi nhỏ nhất có thể quan sát lỗi thực sự cần bắt.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "Unit test phù hợp logic độc lập như tính phí hoặc chuyển trạng thái. Integration test cần khi kết quả phụ thuộc hợp đồng giữa các thành phần: binding HTTP, auth, SQL semantics hoặc transaction. Mock dependency giúp điều khiển tình huống nhưng không chứng minh cấu hình dependency thật đúng. Mỗi test cần một điều kiện sai rõ ràng mà nó có thể phát hiện."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Với job retry, dùng đồng hồ có thể điều khiển và giả lập lỗi theo thứ tự để tránh chờ thật. Giữ test kiểm chứng retry policy ở mức nhỏ, rồi thêm một test tích hợp cho đường lưu/nhận job nếu đó là rủi ro. Không sửa test bằng cách bỏ assertion khiến lỗi nghiệp vụ không còn được quan sát."
+      }
+    ],
+    "exampleKind": "review",
+    "example": {
+      "slug": "retry-tests",
+      "version": 1
+    },
+    "check": {
+      "slug": "test-boundary",
+      "version": 1
+    },
+    "mistakes": [
+      "Mock hết rồi kết luận API và database đã hoạt động.",
+      "Dùng sleep để mong thứ tự chạy trở nên ổn định."
+    ],
+    "exercise": null,
+    "review": {
+      "slug": "retry-tests",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "test-boundary",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0"
+    ]
+  },
+  {
+    "slug": "testing-oracles",
+    "version": 1,
+    "title": "Assertion và bằng chứng hành vi",
+    "topic": "testing",
+    "concept": "tests",
+    "minutes": 12,
+    "prerequisites": [
+      "testing-boundaries"
+    ],
+    "summary": "Viết assertion có thể đỏ khi hành vi sai, kể cả khi mọi dòng code đều đã chạy.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "Coverage đo những vùng đã được thực thi, không đo tính đúng của kỳ vọng. Một test có thể đi qua dòng lỗi nhưng vẫn xanh nếu không kiểm tra kết quả. Oracle là căn cứ để phân biệt đúng/sai. Nếu expected và actual giữ cùng một object mutable, chúng có thể cùng bị đổi và assertion mất tác dụng."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Khi kiểm tra hàm không sửa input, chụp expected độc lập trước lời gọi rồi so sau khi chạy. Với ghi database, đọc lại từ context hoặc kết nối mới để tránh chỉ quan sát tracker. Dùng một mutation sai có chủ đích, như bỏ SaveChanges hoặc đổi dấu so sánh, để xem test có thực sự phát hiện được lỗi đó."
+      }
+    ],
+    "exampleKind": "review",
+    "example": {
+      "slug": "review-test-aliased-snapshot",
+      "version": 1
+    },
+    "check": {
+      "slug": "test-coverage-oracle",
+      "version": 1
+    },
+    "mistakes": [
+      "Dùng phần trăm coverage để suy ra chất lượng assertion.",
+      "Để expected alias dữ liệu mà hàm đang sửa."
+    ],
+    "exercise": null,
+    "review": {
+      "slug": "retry-tests",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "test-coverage-oracle",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-code-coverage"
+    ]
+  },
+  {
+    "slug": "sql-three-valued",
+    "version": 1,
+    "title": "SQL NULL và logic ba giá trị",
+    "topic": "sql",
+    "concept": "sql-null",
+    "minutes": 12,
+    "prerequisites": [],
+    "summary": "Xử lý dữ liệu chưa biết mà không biến nó thành 0 hoặc chuỗi rỗng ngoài ý muốn.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "Trong SQL, NULL biểu diễn dữ liệu thiếu hoặc chưa biết. So sánh thông thường với NULL thường cho UNKNOWN, không phải true hoặc false; WHERE chỉ giữ hàng thỏa TRUE. Kiểm tra thiếu dữ liệu bằng IS NULL. NOT IN có thể loại ngoài ý muốn khi tập con chứa NULL, vì một phần so sánh trở thành UNKNOWN."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Để tìm phiếu chưa có phân công, diễn đạt quan hệ không tồn tại bằng NOT EXISTS với điều kiện tương quan đúng. Thử tập phân công rỗng, có NULL và có nhiều bản phân công trùng cho một phiếu. Chỉ thay NULL bằng mặc định khi mặc định ấy đúng nghĩa nghiệp vụ."
+      }
+    ],
+    "exampleKind": "question",
+    "example": {
+      "slug": "sql-anti-join-null",
+      "version": 1
+    },
+    "check": {
+      "slug": "sql-null",
+      "version": 1
+    },
+    "mistakes": [
+      "Viết cột = NULL.",
+      "Dùng NOT IN với tập con nullable mà không kiểm tra logic ba giá trị."
+    ],
+    "exercise": {
+      "slug": "unassigned-tickets",
+      "version": 1
+    },
+    "review": null,
+    "questions": [
+      {
+        "slug": "sql-null",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/sql/t-sql/language-reference?view=sql-server-ver16",
+      "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/in-transact-sql"
+    ]
+  },
+  {
+    "slug": "sql-outer-joins",
+    "version": 1,
+    "title": "LEFT JOIN và số hàng thực có",
+    "topic": "sql",
+    "concept": "sql-null",
+    "minutes": 12,
+    "prerequisites": [
+      "sql-three-valued"
+    ],
+    "summary": "Giữ hàng phía trái khi không có dữ liệu liên quan và đếm đúng thực thể cần đếm.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "LEFT JOIN tạo một hàng bù NULL phía phải khi không tìm thấy bản khớp. Điều kiện phía phải đặt trong WHERE có thể loại hàng bù và làm mất ý nghĩa giữ phía trái. COUNT(*) đếm hàng kết quả; COUNT(cột) bỏ NULL. Vì vậy đếm ID không nullable của bảng phải thường phù hợp để đếm số thực thể khớp."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Báo cáo khách hàng phải hiện cả người chưa đặt đơn. Quyết định điều kiện đơn hợp lệ nằm trong ON hay tổng hợp có điều kiện. Thử khách không đơn, một đơn, nhiều đơn và đơn bị loại. Kiểm tra join nhiều collection vì phép nhân số hàng có thể làm tổng hoặc số đếm tăng sai."
+      }
+    ],
+    "exampleKind": "question",
+    "example": {
+      "slug": "sql-filter-null-side",
+      "version": 1
+    },
+    "check": {
+      "slug": "sql-count-null",
+      "version": 1
+    },
+    "mistakes": [
+      "Lọc cột phải trong WHERE rồi bất ngờ mất hàng không khớp.",
+      "Dùng COUNT(*) để đếm số đơn sau LEFT JOIN."
+    ],
+    "exercise": {
+      "slug": "customer-orders",
+      "version": 1
+    },
+    "review": {
+      "slug": "review-count-empty-left-join",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "sql-count-null",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/sql/t-sql/functions/count-transact-sql",
+      "https://learn.microsoft.com/en-us/sql/relational-databases/performance/joins"
+    ]
+  },
+  {
+    "slug": "sql-aggregates",
+    "version": 1,
+    "title": "Tổng hợp, nhóm và tập rỗng",
+    "topic": "sql",
+    "concept": null,
+    "minutes": 12,
+    "prerequisites": [
+      "sql-three-valued"
+    ],
+    "summary": "Xác định một dòng kết quả đại diện cho nhóm nào và cách xử lý khi không có dữ liệu.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "GROUP BY xác định hạt dữ liệu của kết quả. WHERE lọc hàng trước tổng hợp; HAVING lọc nhóm sau tổng hợp. SUM trên tập rỗng có thể trả NULL, còn COUNT trả 0. Kiểu của biểu thức đầu vào cũng ảnh hưởng kết quả: AVG trên int không tự hứa giữ phần lẻ như decimal."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Với lương trung bình theo phòng, phân biệt phòng không nhân viên với phòng có lương NULL. Nếu cần số lẻ, ép kiểu phù hợp trước phép tổng hợp. Không chữa một join sai bằng DISTINCT ở cuối mà chưa hiểu số hàng. Bắt đầu kiểm chứng từ hạt dữ liệu: một hàng nhân viên, một hàng phòng hay một hàng thanh toán."
+      }
+    ],
+    "exampleKind": "question",
+    "example": {
+      "slug": "sql-having-groups",
+      "version": 1
+    },
+    "check": {
+      "slug": "sql-coalesce-aggregate",
+      "version": 1
+    },
+    "mistakes": [
+      "Đổi WHERE thành HAVING như thể hai bước tương đương.",
+      "Ép kiểu sau AVG khi phần lẻ đã mất."
+    ],
+    "exercise": {
+      "slug": "department-salary",
+      "version": 1
+    },
+    "review": {
+      "slug": "review-sql-average-int",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "sql-coalesce-aggregate",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/sql/t-sql/functions/sum-transact-sql",
+      "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-having-transact-sql"
+    ]
+  },
+  {
+    "slug": "sql-window-ranking",
+    "version": 1,
+    "title": "Hàm cửa sổ và thứ tự đồng hạng",
+    "topic": "sql",
+    "concept": null,
+    "minutes": 12,
+    "prerequisites": [
+      "sql-aggregates"
+    ],
+    "summary": "Tính quan hệ giữa các hàng mà vẫn giữ từng hàng trong kết quả.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "Window function làm việc trên partition và thứ tự khai báo trong OVER. ROW_NUMBER đánh số từng hàng; RANK cho đồng hạng và để khoảng trống; DENSE_RANK không để khoảng trống theo hạng. LEAD đọc hàng sau trong thứ tự cửa sổ; giá trị default dùng khi không có hàng đó, không tự thay một giá trị NULL đang tồn tại."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Khi tìm hai mức điểm cao nhất, xác định yêu cầu là hai người hay hai mức điểm khác nhau. Thêm khóa phụ nếu cần chọn một hàng duy nhất; tránh thêm khóa phá đồng hạng khi mục tiêu là xếp cùng hạng theo điểm. Thử nhiều người cùng điểm và partition chỉ có một hàng."
+      }
+    ],
+    "exampleKind": "question",
+    "example": {
+      "slug": "sql-rank-gap",
+      "version": 1
+    },
+    "check": {
+      "slug": "sql-lead-default",
+      "version": 1
+    },
+    "mistakes": [
+      "Chọn ROW_NUMBER cho yêu cầu hai mức điểm.",
+      "Quên rằng ORDER BY trong OVER cần đủ để xác định hàng kế tiếp."
+    ],
+    "exercise": {
+      "slug": "assessment-score-bands",
+      "version": 1
+    },
+    "review": null,
+    "questions": [
+      {
+        "slug": "sql-lead-default",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/sql/t-sql/functions/analytic-functions-transact-sql?view=sql-server-ver16",
+      "https://learn.microsoft.com/en-us/sql/t-sql/functions/rank-transact-sql"
+    ]
+  },
+  {
+    "slug": "time-boundaries",
+    "version": 1,
+    "title": "Khoảng thời gian và ngày chốt",
+    "topic": "sql",
+    "concept": "date-reporting",
+    "minutes": 12,
+    "prerequisites": [
+      "sql-aggregates"
+    ],
+    "summary": "Diễn đạt biên thời gian để không bỏ hoặc đếm hai lần các sự kiện sát ranh giới.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "BETWEEN bao gồm cả hai đầu. Với các kỳ liền nhau, khoảng nửa mở [bắt đầu, kết thúc) thường giúp một sự kiện thuộc đúng một kỳ mà không cần đoán độ chính xác phần giây. DATEDIFF đếm số ranh giới đơn vị bị vượt qua, không đo đầy đủ thời lượng thực. Luôn phân biệt thời điểm, múi giờ và ngày lịch."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Báo cáo ngày cần thống nhất múi giờ nghiệp vụ rồi xác định hai mốc thời điểm tương ứng. Truy vấn từ mốc bắt đầu đến trước mốc kế tiếp. Thử đúng nửa đêm, cuối tháng, năm nhuận và mốc chuyển giờ nếu vùng đó có DST. Giữ offset hoặc instant khi lưu nếu dữ liệu cần đối chiếu xuyên múi giờ."
+      }
+    ],
+    "exampleKind": "question",
+    "example": {
+      "slug": "sql-between-boundary",
+      "version": 1
+    },
+    "check": {
+      "slug": "date-boundaries-minute",
+      "version": 1
+    },
+    "mistakes": [
+      "Dùng 23:59:59 làm cuối ngày cho mọi kiểu thời gian.",
+      "Đọc DATEDIFF(minute) như số phút tròn đã thực sự trôi qua."
+    ],
+    "exercise": {
+      "slug": "daily-totals",
+      "version": 1
+    },
+    "review": {
+      "slug": "review-offset-lost-in-storage",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "date-boundaries-minute",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/sql/t-sql/functions/date-and-time-data-types-and-functions-transact-sql?view=sql-server-ver16",
+      "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/between-transact-sql"
+    ]
+  },
+  {
+    "slug": "keyset-pagination",
+    "version": 1,
+    "title": "Phân trang bằng khóa ổn định",
+    "topic": "efcore",
+    "concept": "pagination",
+    "minutes": 12,
+    "prerequisites": [
+      "stable-ordering"
+    ],
+    "summary": "Thiết kế cursor theo toàn bộ thứ tự, kể cả khi nhiều hàng có cùng thời điểm.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "Offset bỏ qua một số hàng, còn keyset tiếp tục từ giá trị khóa cuối đã đọc. Nếu sắp theo CreatedAt và ID thì cursor cần giữ cả hai, và điều kiện trang sau phải so theo cùng thứ tự từ điển. Chỉ dùng CreatedAt có thể bỏ hàng hoặc lặp hàng khi thời điểm bằng nhau. Không có ORDER BY thì không có hợp đồng trang ổn định."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Để đi lùi, đảo hướng so sánh và truy vấn theo thứ tự ngược rồi đảo lại kết quả cho người đọc khi cần. Cursor không tự tạo snapshot giữa các request: cần quy định hành vi khi dữ liệu bị thêm hoặc xóa. Chọn index theo các cột lọc và sắp xếp sau khi xem truy vấn thực tế."
+      }
+    ],
+    "exampleKind": "question",
+    "example": {
+      "slug": "sql-keyset-tie",
+      "version": 1
+    },
+    "check": {
+      "slug": "ef-keyset-back",
+      "version": 1
+    },
+    "mistakes": [
+      "Giữ một phần khóa trong cursor.",
+      "Cho rằng keyset giải quyết mọi thay đổi dữ liệu giữa các trang."
+    ],
+    "exercise": null,
+    "review": {
+      "slug": "review-top-without-order",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "ef-keyset-back",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/ef/core/querying/pagination"
+    ]
+  },
+  {
+    "slug": "database-locks",
+    "version": 1,
+    "title": "Khóa, deadlock và retry giao dịch",
+    "topic": "sql",
+    "concept": "transactions",
+    "minutes": 12,
+    "prerequisites": [
+      "ef-atomic-save"
+    ],
+    "summary": "Giữ invariant khi nhiều giao dịch chạy đồng thời và xử lý deadlock có giới hạn.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "Transaction tạo một đơn vị commit/rollback, còn isolation và cơ chế khóa quyết định tương tác đồng thời. Deadlock là vòng chờ tài nguyên; database chọn một nạn nhân để rollback. Truy cập tài nguyên theo cùng thứ tự giúp giảm rủi ro, nhưng vẫn cần xử lý lỗi vì hệ thống còn các đường truy cập khác."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Với chuyển tồn kho, đọc và ghi hai kho theo thứ tự khóa thống nhất, kiểm tra không âm tại bước ghi và ghi ledger cùng transaction. Khi retry lỗi deadlock, retry toàn bộ giao dịch từ đầu với giới hạn và backoff phù hợp; không chỉ chạy lại câu lệnh cuối trên trạng thái đã mất."
+      }
+    ],
+    "exampleKind": "review",
+    "example": {
+      "slug": "lock-order",
+      "version": 1
+    },
+    "check": {
+      "slug": "isolation-deadlock",
+      "version": 1
+    },
+    "mistakes": [
+      "Đọc mọi transaction như isolation cao nhất.",
+      "Retry vô hạn hoặc chỉ retry một phần của đơn vị nghiệp vụ."
+    ],
+    "exercise": {
+      "slug": "transfer-atomic",
+      "version": 1
+    },
+    "review": {
+      "slug": "lock-order",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "isolation-deadlock",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/sql/t-sql/language-reference?view=sql-server-ver16"
+    ]
+  },
+  {
+    "slug": "outbox-consistency",
+    "version": 1,
+    "title": "Commit dữ liệu rồi phát sự kiện",
+    "topic": "systems",
+    "concept": null,
+    "minutes": 12,
+    "prerequisites": [
+      "ef-atomic-save"
+    ],
+    "summary": "Nhìn rõ khoảng lỗi giữa database và hệ thống bên ngoài.",
+    "sections": [
+      {
+        "title": "Hiểu cơ chế",
+        "text": "Một transaction database không tự atomically gửi message sang broker. Gửi trước commit có thể tạo sự kiện cho dữ liệu bị rollback; commit trước rồi gửi có thể mất sự kiện nếu process chết ở giữa. Transactional outbox ghi thay đổi nghiệp vụ và bản ghi sự kiện trong cùng transaction của kho dữ liệu, sau đó có worker chuyển sự kiện."
+      },
+      {
+        "title": "Áp dụng trong công việc",
+        "text": "Worker có thể gửi lặp khi đã gửi nhưng chưa kịp ghi trạng thái, nên consumer vẫn cần idempotency. Với cache, cũng phải xét thời điểm commit và đường đọc chen giữa; invalidation không phải lời hứa không bao giờ có dữ liệu cũ. Mô tả invariant, khả năng chấp nhận stale và cách phục hồi trước khi chọn giải pháp."
+      }
+    ],
+    "exampleKind": "review",
+    "example": {
+      "slug": "cache-before-commit",
+      "version": 1
+    },
+    "check": {
+      "slug": "outbox-commit",
+      "version": 1
+    },
+    "mistakes": [
+      "Gọi outbox là exactly-once end-to-end.",
+      "Đổi cache trước commit rồi coi cache là nguồn sự thật."
+    ],
+    "exercise": null,
+    "review": {
+      "slug": "cache-before-commit",
+      "version": 1
+    },
+    "questions": [
+      {
+        "slug": "outbox-commit",
+        "version": 1
+      }
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-outbox-cosmos"
+    ]
+  }
+]

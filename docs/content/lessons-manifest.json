@@ -1,0 +1,738 @@
+{
+  "schemaVersion": 1,
+  "snapshotOn": "2026-12-02",
+  "scope": "V4 Phase 3; 30 original Vietnamese lessons composed around existing versioned questions and code reviews.",
+  "review": "Editorial technical review in the implementation thread. Primary contracts and executable examples are reused from the previously verified V3/V4 catalog; no new code snippets, SQL datasets, quiz keys or fresh HTTP-source verification are claimed.",
+  "evidence": "Baseline ba34486: 546 content execution cases and 140 Docker exercise references. These are prior evidence, not rerun results for this checkpoint. Lesson text is explanatory and does not establish mastery. Live API/browser gates run in CI.",
+  "items": [
+    {
+      "slug": "numeric-precision",
+      "version": 1,
+      "objective": "Chọn kiểu và thứ tự phép tính để phần lẻ hoặc miền giá trị không mất trước khi lưu kết quả.",
+      "contentSha256": "e76657e6743741da3daea1814d4a3dea982a742e76f2d85f54545de5523c0b8f",
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/checked-and-unchecked",
+        "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/arithmetic-operators"
+      ],
+      "example": {
+        "kind": "question",
+        "slug": "integer-division",
+        "version": 1
+      },
+      "check": {
+        "slug": "integer-widen-after",
+        "version": 1
+      },
+      "exercise": {
+        "slug": "debug-discount-multiply-first",
+        "version": 1
+      },
+      "review": null
+    },
+    {
+      "slug": "copy-ownership",
+      "version": 1,
+      "objective": "Phân biệt bản sao container với bản sao của từng đối tượng bên trong.",
+      "contentSha256": "a93e1e865a9ebdf500718d0be82cb008b82b1681c505601591d83d12aeaec8cd",
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record",
+        "https://learn.microsoft.com/en-us/dotnet/csharp/tutorials/ranges-indexes"
+      ],
+      "example": {
+        "kind": "question",
+        "slug": "array-range-copy",
+        "version": 1
+      },
+      "check": {
+        "slug": "oop-record-with-shallow-reference",
+        "version": 1
+      },
+      "exercise": {
+        "slug": "debug-frozen-ready-list",
+        "version": 1
+      },
+      "review": {
+        "slug": "review-list-shallow-edit",
+        "version": 1
+      }
+    },
+    {
+      "slug": "dictionary-identity",
+      "version": 1,
+      "objective": "Định nghĩa khi nào hai khóa đại diện cho cùng một mã nghiệp vụ.",
+      "contentSha256": "4276402a8bc5899abc593dfe8749966f163e1d14beeb9c342329935e39895815",
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2?view=net-10.0",
+        "https://learn.microsoft.com/en-us/dotnet/api/system.stringcomparer.ordinalignorecase"
+      ],
+      "example": {
+        "kind": "question",
+        "slug": "ordinal-key-lookup",
+        "version": 1
+      },
+      "check": {
+        "slug": "dict-tryadd-original",
+        "version": 1
+      },
+      "exercise": {
+        "slug": "debug-device-code-comparer",
+        "version": 1
+      },
+      "review": {
+        "slug": "review-dictionary-mutable-key",
+        "version": 1
+      }
+    },
+    {
+      "slug": "boundary-validation",
+      "version": 1,
+      "objective": "Tách việc đọc được cú pháp khỏi việc giá trị có được nghiệp vụ chấp nhận hay không.",
+      "contentSha256": "8f7eb00f82ebaf6ee023f18bf885898a352c9cedcd82729c8212618c9a081e69",
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/api/system.enum.tryparse?view=net-10.0",
+        "https://learn.microsoft.com/en-us/dotnet/api/system.int32.tryparse"
+      ],
+      "example": {
+        "kind": "question",
+        "slug": "tryparse-zero",
+        "version": 1
+      },
+      "check": {
+        "slug": "enum-tryparse-undefined-number",
+        "version": 1
+      },
+      "exercise": {
+        "slug": "hex-bytes-validate-completely",
+        "version": 1
+      },
+      "review": null
+    },
+    {
+      "slug": "text-units",
+      "version": 1,
+      "objective": "Chọn đúng đơn vị khi giới hạn độ dài hoặc cắt nội dung người dùng.",
+      "contentSha256": "96d3052abb54211174838cd707dc6d06b72352e329bc8f104a73374561aa692b",
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/api/system.string.padleft?view=net-10.0",
+        "https://learn.microsoft.com/en-us/dotnet/api/system.string.length?view=net-10.0"
+      ],
+      "example": {
+        "kind": "question",
+        "slug": "string-utf16-surrogate-length",
+        "version": 1
+      },
+      "check": {
+        "slug": "string-padleft-no-truncate",
+        "version": 1
+      },
+      "exercise": {
+        "slug": "debug-utf8-budget-not-charcount",
+        "version": 1
+      },
+      "review": null
+    },
+    {
+      "slug": "dispatch-contracts",
+      "version": 1,
+      "objective": "Dự đoán phương thức được gọi dựa trên virtual dispatch và kiểu khai báo.",
+      "contentSha256": "5074ebd6875f3f9519d950eaeb744659aefdfb80008dd7b19369484f2de7346c",
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/polymorphism",
+        "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/new-modifier"
+      ],
+      "example": {
+        "kind": "question",
+        "slug": "oop-new-hides-static-selection",
+        "version": 1
+      },
+      "check": {
+        "slug": "oop-virtual-base-reference",
+        "version": 1
+      },
+      "exercise": null,
+      "review": {
+        "slug": "report-responsibilities",
+        "version": 1
+      }
+    },
+    {
+      "slug": "deferred-enumeration",
+      "version": 1,
+      "objective": "Phân biệt việc xây truy vấn với thời điểm duyệt và chụp dữ liệu.",
+      "contentSha256": "1e8fb1d962708212697d1fafbdc437e9edf607f2dcfe8729476270bc8374da8e",
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/csharp/linq/"
+      ],
+      "example": {
+        "kind": "review",
+        "slug": "repeated-enumeration",
+        "version": 1
+      },
+      "check": {
+        "slug": "deferred-execution",
+        "version": 1
+      },
+      "exercise": {
+        "slug": "debug-frozen-ready-list",
+        "version": 1
+      },
+      "review": {
+        "slug": "repeated-enumeration",
+        "version": 1
+      }
+    },
+    {
+      "slug": "empty-sequences",
+      "version": 1,
+      "objective": "Viết điều kiện đúng cả khi chưa có phần tử nào.",
+      "contentSha256": "223a250fdb414a06f5e2e78a07bcf19fe9e0857e42ed58c8f8a6fa3f00381b29",
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.aggregate?view=net-10.0",
+        "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.all"
+      ],
+      "example": {
+        "kind": "question",
+        "slug": "linq-any-empty",
+        "version": 1
+      },
+      "check": {
+        "slug": "linq-aggregate-seed-empty",
+        "version": 1
+      },
+      "exercise": null,
+      "review": {
+        "slug": "review-approval-all-empty",
+        "version": 1
+      }
+    },
+    {
+      "slug": "stable-ordering",
+      "version": 1,
+      "objective": "Giữ khóa chính khi bổ sung tiêu chí sắp xếp và xử lý trường hợp bằng nhau.",
+      "contentSha256": "55a154b688e33b7cef62d7dd4d9b12ea9860e6151650d3ffdada30bb7bfaf0cd",
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.orderby?view=net-10.0",
+        "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.thenby"
+      ],
+      "example": {
+        "kind": "question",
+        "slug": "linq-order-tiebreak",
+        "version": 1
+      },
+      "check": {
+        "slug": "linq-orderby-replaces-primary",
+        "version": 1
+      },
+      "exercise": null,
+      "review": {
+        "slug": "review-secondary-sort",
+        "version": 1
+      }
+    },
+    {
+      "slug": "grouping-revisions",
+      "version": 1,
+      "objective": "Tách quy tắc gom cùng đối tượng khỏi quy tắc chọn một bản ghi trong nhóm.",
+      "contentSha256": "dedede047ded26e17d3d73afd8748fb4fc63e6f28dc4e8ef8cb4514184ad9e7a",
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.maxby",
+        "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.groupby?view=net-10.0"
+      ],
+      "example": {
+        "kind": "question",
+        "slug": "linq-groupby-comparer-first-key",
+        "version": 1
+      },
+      "check": {
+        "slug": "linq-maxby-revision",
+        "version": 1
+      },
+      "exercise": {
+        "slug": "reconcile-balances",
+        "version": 1
+      },
+      "review": null
+    },
+    {
+      "slug": "dependency-lifetimes",
+      "version": 1,
+      "objective": "Hiểu Transient, Scoped và Singleton qua ranh giới một request hoặc một công việc nền.",
+      "contentSha256": "78f5a36fec5e9581f89736e68b1da7f2b4155de76a21bc1313eecfeaf71beab7",
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/core/extensions/scoped-service",
+        "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0"
+      ],
+      "example": {
+        "kind": "question",
+        "slug": "di-lifetimes",
+        "version": 1
+      },
+      "check": {
+        "slug": "di-scope-worker",
+        "version": 1
+      },
+      "exercise": null,
+      "review": {
+        "slug": "scope-worker",
+        "version": 1
+      }
+    },
+    {
+      "slug": "await-ownership",
+      "version": 1,
+      "objective": "Theo dõi vòng đời của thao tác bất đồng bộ để không báo thành công khi việc còn chưa xong.",
+      "contentSha256": "d7f893a9d270390a205d01e7c4f6ba34ebca0bbba623173b8744375ba16c8555",
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/"
+      ],
+      "example": {
+        "kind": "review",
+        "slug": "await-handler",
+        "version": 1
+      },
+      "check": {
+        "slug": "async-io",
+        "version": 1
+      },
+      "exercise": null,
+      "review": {
+        "slug": "await-handler",
+        "version": 1
+      }
+    },
+    {
+      "slug": "task-coordination",
+      "version": 1,
+      "objective": "Phân biệt task hoàn tất đầu tiên với thao tác thành công đầu tiên.",
+      "contentSha256": "b202603736fc8e1ffb4a8a6d229a19786d34edb0a4a1b1d89232f715c0f56fc0",
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task.whenall?view=net-10.0",
+        "https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task.whenany?view=net-10.0"
+      ],
+      "example": {
+        "kind": "question",
+        "slug": "whenany-faulted-winner",
+        "version": 1
+      },
+      "check": {
+        "slug": "whenall-fault-precedence",
+        "version": 1
+      },
+      "exercise": null,
+      "review": {
+        "slug": "await-handler",
+        "version": 1
+      }
+    },
+    {
+      "slug": "cooperative-cancellation",
+      "version": 1,
+      "objective": "Truyền yêu cầu hủy tới đúng công việc và giải phóng tài nguyên khi dừng.",
+      "contentSha256": "6c526597aa5d47a7ea23e413d740cd4bfd506b5b0e427a0929c49de3150a695c",
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/",
+        "https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtokensource.createlinkedtokensource?view=net-10.0"
+      ],
+      "example": {
+        "kind": "question",
+        "slug": "linked-cancel-direction",
+        "version": 1
+      },
+      "check": {
+        "slug": "cancellation",
+        "version": 1
+      },
+      "exercise": null,
+      "review": {
+        "slug": "request-cancel",
+        "version": 1
+      }
+    },
+    {
+      "slug": "semaphore-leases",
+      "version": 1,
+      "objective": "Giới hạn số thao tác đồng thời mà không làm tăng nhầm số permit.",
+      "contentSha256": "2015e628b386cfe90d1662ce2aafdae202a25f48bee2ea247f7cc080f9790579",
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/api/system.threading.semaphoreslim.waitasync",
+        "https://learn.microsoft.com/en-us/dotnet/api/system.threading.semaphoreslim.waitasync?view=net-10.0"
+      ],
+      "example": {
+        "kind": "question",
+        "slug": "semaphore-timeout-no-permit",
+        "version": 1
+      },
+      "check": {
+        "slug": "semaphore-release",
+        "version": 1
+      },
+      "exercise": null,
+      "review": {
+        "slug": "review-semaphore-release-without-lease",
+        "version": 1
+      }
+    },
+    {
+      "slug": "ef-tracking-basics",
+      "version": 1,
+      "objective": "Hiểu khi nào EF Core biết đối tượng đã thay đổi và khi nào cần truy vấn chỉ đọc.",
+      "contentSha256": "08af18558b55958ed627686fd1207a96a88d633fbf9dce7e79a4b41abfc138d2",
+      "sources": [
+        "https://learn.microsoft.com/en-us/ef/core/querying/tracking"
+      ],
+      "example": {
+        "kind": "review",
+        "slug": "review-untracked-rename",
+        "version": 1
+      },
+      "check": {
+        "slug": "ef-identity-resolution",
+        "version": 1
+      },
+      "exercise": null,
+      "review": {
+        "slug": "review-ef-collection-clear",
+        "version": 1
+      }
+    },
+    {
+      "slug": "ef-atomic-save",
+      "version": 1,
+      "objective": "Nhóm các thay đổi phải cùng thành công vào một biên nhất quán.",
+      "contentSha256": "69d8d7803a89c9e00e4f16f891f31749339f6337dcbf4b7cecf007d451206b51",
+      "sources": [
+        "https://learn.microsoft.com/en-us/ef/core/saving/transactions"
+      ],
+      "example": {
+        "kind": "review",
+        "slug": "split-commit",
+        "version": 1
+      },
+      "check": {
+        "slug": "ef-single-roundtrip",
+        "version": 1
+      },
+      "exercise": null,
+      "review": {
+        "slug": "split-commit",
+        "version": 1
+      }
+    },
+    {
+      "slug": "optimistic-updates",
+      "version": 1,
+      "objective": "Ngăn bản sửa cũ ghi đè dữ liệu mới mà không báo xung đột.",
+      "contentSha256": "4de9074f8b4ed8e4991e7713d322e59d77ef73d1eaa72aa7cbfd61ed6192f29c",
+      "sources": [
+        "https://learn.microsoft.com/en-us/ef/core/"
+      ],
+      "example": {
+        "kind": "review",
+        "slug": "reservation-race",
+        "version": 1
+      },
+      "check": {
+        "slug": "optimistic-concurrency",
+        "version": 1
+      },
+      "exercise": null,
+      "review": {
+        "slug": "reservation-race",
+        "version": 1
+      }
+    },
+    {
+      "slug": "api-validation",
+      "version": 1,
+      "objective": "Đặt kiểm tra đầu vào ở nơi mọi caller đều đi qua và giữ hợp đồng lỗi rõ ràng.",
+      "contentSha256": "b70f346ee6718cd9a9b7a4d4acf5a76ad056a64c18aab6b2e767bf1bcdda8829",
+      "sources": [
+        "https://learn.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-10.0#automatic-http-400-responses"
+      ],
+      "example": {
+        "kind": "review",
+        "slug": "qty-validation",
+        "version": 1
+      },
+      "check": {
+        "slug": "aspnet-apicontroller-modelstate",
+        "version": 1
+      },
+      "exercise": null,
+      "review": {
+        "slug": "search-binding",
+        "version": 1
+      }
+    },
+    {
+      "slug": "resource-authorization",
+      "version": 1,
+      "objective": "Kiểm tra người dùng được làm gì với đúng tài nguyên đang yêu cầu.",
+      "contentSha256": "e853e491c8561dc84e1a7faf1a4a3776bf132bc5a051b3603fe38bfd0c957099",
+      "sources": [
+        "https://learn.microsoft.com/en-us/aspnet/core/security/cors?view=aspnetcore-10.0"
+      ],
+      "example": {
+        "kind": "review",
+        "slug": "invoice-owner",
+        "version": 1
+      },
+      "check": {
+        "slug": "aspnet-cors-not-authorize",
+        "version": 1
+      },
+      "exercise": null,
+      "review": {
+        "slug": "review-profile-privilege-field",
+        "version": 1
+      }
+    },
+    {
+      "slug": "testing-boundaries",
+      "version": 1,
+      "objective": "Chọn phạm vi nhỏ nhất có thể quan sát lỗi thực sự cần bắt.",
+      "contentSha256": "0ef9e7340456bf6871b394d11fdef9a37bbd7b89b40183dc2e9ebd1bd9fffff9",
+      "sources": [
+        "https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0"
+      ],
+      "example": {
+        "kind": "review",
+        "slug": "retry-tests",
+        "version": 1
+      },
+      "check": {
+        "slug": "test-boundary",
+        "version": 1
+      },
+      "exercise": null,
+      "review": {
+        "slug": "retry-tests",
+        "version": 1
+      }
+    },
+    {
+      "slug": "testing-oracles",
+      "version": 1,
+      "objective": "Viết assertion có thể đỏ khi hành vi sai, kể cả khi mọi dòng code đều đã chạy.",
+      "contentSha256": "01d09b9df5df456ad3e4313d2080df016fede219dd932673020cdfa81546db2d",
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-code-coverage"
+      ],
+      "example": {
+        "kind": "review",
+        "slug": "review-test-aliased-snapshot",
+        "version": 1
+      },
+      "check": {
+        "slug": "test-coverage-oracle",
+        "version": 1
+      },
+      "exercise": null,
+      "review": {
+        "slug": "retry-tests",
+        "version": 1
+      }
+    },
+    {
+      "slug": "sql-three-valued",
+      "version": 1,
+      "objective": "Xử lý dữ liệu chưa biết mà không biến nó thành 0 hoặc chuỗi rỗng ngoài ý muốn.",
+      "contentSha256": "8a1b220e0d0bd4ec7b125202719fe9142e1f576c941be2b2da387e5b6b33b9a7",
+      "sources": [
+        "https://learn.microsoft.com/en-us/sql/t-sql/language-reference?view=sql-server-ver16",
+        "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/in-transact-sql"
+      ],
+      "example": {
+        "kind": "question",
+        "slug": "sql-anti-join-null",
+        "version": 1
+      },
+      "check": {
+        "slug": "sql-null",
+        "version": 1
+      },
+      "exercise": {
+        "slug": "unassigned-tickets",
+        "version": 1
+      },
+      "review": null
+    },
+    {
+      "slug": "sql-outer-joins",
+      "version": 1,
+      "objective": "Giữ hàng phía trái khi không có dữ liệu liên quan và đếm đúng thực thể cần đếm.",
+      "contentSha256": "ac7cce17fc3839d742318ef7582ae73b1f51540eab8e1a87f08a594e6d7793ab",
+      "sources": [
+        "https://learn.microsoft.com/en-us/sql/t-sql/functions/count-transact-sql",
+        "https://learn.microsoft.com/en-us/sql/relational-databases/performance/joins"
+      ],
+      "example": {
+        "kind": "question",
+        "slug": "sql-filter-null-side",
+        "version": 1
+      },
+      "check": {
+        "slug": "sql-count-null",
+        "version": 1
+      },
+      "exercise": {
+        "slug": "customer-orders",
+        "version": 1
+      },
+      "review": {
+        "slug": "review-count-empty-left-join",
+        "version": 1
+      }
+    },
+    {
+      "slug": "sql-aggregates",
+      "version": 1,
+      "objective": "Xác định một dòng kết quả đại diện cho nhóm nào và cách xử lý khi không có dữ liệu.",
+      "contentSha256": "3591423fbcc0252d9124b88f4f1a6d1c1d77231a934d3424ab9fe3b594a0dbb9",
+      "sources": [
+        "https://learn.microsoft.com/en-us/sql/t-sql/functions/sum-transact-sql",
+        "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-having-transact-sql"
+      ],
+      "example": {
+        "kind": "question",
+        "slug": "sql-having-groups",
+        "version": 1
+      },
+      "check": {
+        "slug": "sql-coalesce-aggregate",
+        "version": 1
+      },
+      "exercise": {
+        "slug": "department-salary",
+        "version": 1
+      },
+      "review": {
+        "slug": "review-sql-average-int",
+        "version": 1
+      }
+    },
+    {
+      "slug": "sql-window-ranking",
+      "version": 1,
+      "objective": "Tính quan hệ giữa các hàng mà vẫn giữ từng hàng trong kết quả.",
+      "contentSha256": "21afa29cb16856633ad63703cbfbb76bbfed22f8bbf2de6835c2cb705bf0f2b4",
+      "sources": [
+        "https://learn.microsoft.com/en-us/sql/t-sql/functions/analytic-functions-transact-sql?view=sql-server-ver16",
+        "https://learn.microsoft.com/en-us/sql/t-sql/functions/rank-transact-sql"
+      ],
+      "example": {
+        "kind": "question",
+        "slug": "sql-rank-gap",
+        "version": 1
+      },
+      "check": {
+        "slug": "sql-lead-default",
+        "version": 1
+      },
+      "exercise": {
+        "slug": "assessment-score-bands",
+        "version": 1
+      },
+      "review": null
+    },
+    {
+      "slug": "time-boundaries",
+      "version": 1,
+      "objective": "Diễn đạt biên thời gian để không bỏ hoặc đếm hai lần các sự kiện sát ranh giới.",
+      "contentSha256": "c6951197081d58b5ba2e7eccbf96d16d17f5581ba62d01af94f42abf6ec712e2",
+      "sources": [
+        "https://learn.microsoft.com/en-us/sql/t-sql/functions/date-and-time-data-types-and-functions-transact-sql?view=sql-server-ver16",
+        "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/between-transact-sql"
+      ],
+      "example": {
+        "kind": "question",
+        "slug": "sql-between-boundary",
+        "version": 1
+      },
+      "check": {
+        "slug": "date-boundaries-minute",
+        "version": 1
+      },
+      "exercise": {
+        "slug": "daily-totals",
+        "version": 1
+      },
+      "review": {
+        "slug": "review-offset-lost-in-storage",
+        "version": 1
+      }
+    },
+    {
+      "slug": "keyset-pagination",
+      "version": 1,
+      "objective": "Thiết kế cursor theo toàn bộ thứ tự, kể cả khi nhiều hàng có cùng thời điểm.",
+      "contentSha256": "4dc0d99df3a5903cf4bb2f214b6647942dbfabfd2a152029ec728d0e10d0393f",
+      "sources": [
+        "https://learn.microsoft.com/en-us/ef/core/querying/pagination"
+      ],
+      "example": {
+        "kind": "question",
+        "slug": "sql-keyset-tie",
+        "version": 1
+      },
+      "check": {
+        "slug": "ef-keyset-back",
+        "version": 1
+      },
+      "exercise": null,
+      "review": {
+        "slug": "review-top-without-order",
+        "version": 1
+      }
+    },
+    {
+      "slug": "database-locks",
+      "version": 1,
+      "objective": "Giữ invariant khi nhiều giao dịch chạy đồng thời và xử lý deadlock có giới hạn.",
+      "contentSha256": "10b41151150b0e665ea310f5d09d58fc4f851a626cdca7502ee035d859ccf90f",
+      "sources": [
+        "https://learn.microsoft.com/en-us/sql/t-sql/language-reference?view=sql-server-ver16"
+      ],
+      "example": {
+        "kind": "review",
+        "slug": "lock-order",
+        "version": 1
+      },
+      "check": {
+        "slug": "isolation-deadlock",
+        "version": 1
+      },
+      "exercise": {
+        "slug": "transfer-atomic",
+        "version": 1
+      },
+      "review": {
+        "slug": "lock-order",
+        "version": 1
+      }
+    },
+    {
+      "slug": "outbox-consistency",
+      "version": 1,
+      "objective": "Nhìn rõ khoảng lỗi giữa database và hệ thống bên ngoài.",
+      "contentSha256": "2bd70dc9e808a496f62e9071ebad903b821785facb14c69256df1b62e7552862",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-outbox-cosmos"
+      ],
+      "example": {
+        "kind": "review",
+        "slug": "cache-before-commit",
+        "version": 1
+      },
+      "check": {
+        "slug": "outbox-commit",
+        "version": 1
+      },
+      "exercise": null,
+      "review": {
+        "slug": "cache-before-commit",
+        "version": 1
+      }
+    }
+  ]
+}

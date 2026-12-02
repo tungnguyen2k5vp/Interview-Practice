@@ -1,5 +1,9 @@
 # Nghiên cứu nội dung · 27/11/2026
 
+## Áp dụng vào Phase 3 · 02/12/2026
+
+Đã chuyển pattern dự đoán trước khi xem giải thích, học theo tiên quyết và vận dụng sang tình huống khác thành bốn cách học trong `/bai-hoc`. Danh sách dùng hàng có mô tả và bộ lọc; ví dụ và câu tự kiểm tra có stable ID/version riêng. Không sao chép nội dung hoặc tài sản của nền tảng thương mại. Đây là áp dụng nghiên cứu đã ghi bên dưới, không phải một lần truy cập hay nghiên cứu cạnh tranh mới.
+
 ## Bổ sung V4 · học tương tác và thực hành dự án
 
 Các trang dưới đây đã mở ngày 27/11/2026 bằng công cụ web. NeetCode trả trang gần như rỗng trong text browser; Playwright sau khi chạy JavaScript hiển thị được danh mục, roadmap và trang giới thiệu khóa học. Phạm vi quan sát là trang công khai. Các luồng bên trong tài khoản, chấm bài và nội dung trả phí chưa được xác minh trong lần nghiên cứu này.

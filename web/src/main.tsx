@@ -7,6 +7,7 @@ const AdminRoute = lazy(() => import('./Admin').then(m => ({default: m.AdminRout
 const Preparation = lazy(() => import('./Preparation').then(m => ({default: m.Preparation})))
 const Labs = lazy(() => import('./Labs').then(m => ({default: m.Labs})))
 const Skills = lazy(() => import('./Skills').then(m => ({default: m.Skills})))
+const Lessons = lazy(() => import('./Lessons').then(m => ({default:m.Lessons})))
 const DesignPlayground = lazy(() => import('./DesignPlayground').then(m => ({default:m.DesignPlayground})))
 import { Bank } from './Bank'
 import { DashboardPage } from './Dashboard'
@@ -24,6 +25,7 @@ const main: NavItem[] = [
   { path: '/', title: 'Tổng quan', icon: LayoutDashboard },
   { path: '/phien-hoc', title: 'Phiên học nhanh', icon: Timer },
   { path: '/lo-trinh', title: 'Lộ trình', icon: Route },
+  { path: '/bai-hoc', title: 'Bài học', icon: BookOpen },
   { path: '/cau-hoi', title: 'Câu hỏi', icon: BookOpen },
   { path: '/coding', title: 'Coding', icon: Braces },
   { path: '/sql', title: 'SQL', icon: Database },
@@ -37,9 +39,14 @@ const personal: NavItem[] = [
   { path: '/cai-dat', title: 'Cài đặt', icon: Settings2 },
 ]
 const admin: NavItem = { path: '/quan-tri', title: 'Quản trị nội dung', icon: ShieldCheck }
+const relatedRoutes: Record<string, { title: string; parent: string }> = {
+  '/ky-nang': { title: 'Cây kỹ năng', parent: '/lo-trinh' },
+  '/thiet-ke': { title: 'Thiết kế hệ thống', parent: '/thuc-hanh' },
+  '/chuan-bi': { title: 'Chuẩn bị CV và JD', parent: '/phong-van' },
+}
 
 function selected(path: string, item: NavItem) {
-  return path === item.path || (item.path !== '/' && path.startsWith(item.path + '/')) || (item.path === '/cau-hoi' && path.startsWith('/luot-luyen/'))
+  return path === item.path || (item.path !== '/' && path.startsWith(item.path + '/')) || (item.path === '/cau-hoi' && path.startsWith('/luot-luyen/')) || relatedRoutes[path]?.parent === item.path
 }
 function Brand() {
   return <Link className="brand" href="/">
@@ -68,10 +75,11 @@ function View({ path, params }: { path: string; params: URLSearchParams }) {
     case '': return <DashboardPage />
     case 'lo-trinh': return <Roadmap />
     case 'ky-nang': return <Skills />
+    case 'bai-hoc': return <Lessons slug={slug} params={params}/>
     case 'thiet-ke': return <DesignPlayground />
     case 'chuan-bi': return <PreparationForUser />
     case 'thuc-hanh': return <Labs mode={params.get('mode')==='debug'?'debug':params.get('mode')==='review'?'review':'project'}/>
-    case 'phien-hoc': return slug ? <StudyRoute key={slug} id={slug} params={params} /> : <StudyStart initial={params.get('mode') ?? 'new'} concept={params.get('concept')} />
+    case 'phien-hoc': return slug ? <StudyRoute key={slug} id={slug} params={params} /> : <StudyStart key={params.toString()} initial={params.get('mode') ?? 'new'} concept={params.get('concept')} initialTopic={params.get('topic')}/>
     case 'cau-hoi': return slug ? <PracticeRoute slug={slug} /> : <Bank params={params} />
     case 'luot-luyen': return slug ? <AttemptRoute id={slug} /> : <NotFound />
     case 'coding':
@@ -113,14 +121,15 @@ function App() {
   const mainArea = useRef<HTMLElement>(null)
   const lastPath = useRef(path)
   const nav = [...main, ...personal, ...(user?.admin ? [admin] : [])].find(x => selected(path, x))
+  const title = relatedRoutes[path]?.title ?? nav?.title ?? 'Interview Practice'
   useEffect(() => {
     if (path !== lastPath.current) {
       setDrawer(false)
       if (mainArea.current) mainArea.current.focus({ preventScroll: true })
       lastPath.current = path
     }
-    document.title = (nav?.title ? nav.title + ' · ' : '') + '04. .NET Interview Practice'
-  }, [path, nav?.title])
+    document.title = title + ' · 04. .NET Interview Practice'
+  }, [path, title])
   useEffect(() => {
     function shortcut(e: KeyboardEvent) {
       const target = e.target
@@ -146,8 +155,8 @@ function App() {
     <header className="topbar">
       <div className="topbar-left">
         <Button className="menu-button icon-button" tone="quiet" aria-label="Mở menu" onClick={() => setDrawer(true)}><Menu size={22} /></Button>
-        <div className="breadcrumbs"><span>Không gian luyện tập</span><ChevronRight size={15} aria-hidden="true" /><strong>{nav?.title ?? 'Interview Practice'}</strong></div>
-        <span className="mobile-title">{nav?.title ?? 'Interview Practice'}</span>
+        <div className="breadcrumbs"><span>Không gian luyện tập</span><ChevronRight size={15} aria-hidden="true" /><strong>{title}</strong></div>
+        <span className="mobile-title">{title}</span>
       </div>
       <div className="topbar-right">
         <Button className="icon-button" tone="quiet" aria-label={dark ? 'Dùng giao diện sáng' : 'Dùng giao diện tối'} onClick={() => {

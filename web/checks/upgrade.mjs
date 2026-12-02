@@ -8,6 +8,8 @@ import { checkLabs } from './labs.mjs'
 import { checkPersonalization } from './personalization.mjs'
 import { advanced } from './advanced.mjs'
 import { contentV4 } from './content-v4.mjs'
+import { quality } from './quality.mjs'
+import { checkLessons } from './lessons.mjs'
 
 const baseURL = process.env.IP_BASE ?? 'http://127.0.0.1:5096'
 assert(['localhost','127.0.0.1'].includes(new URL(baseURL).hostname))
@@ -513,6 +515,10 @@ try {
   })
   await check('V4 published coverage, preset pools, material schemas and responsive selection', () =>
     contentV4({page,client,send,baseURL,browser,screenshots}))
+  await check('scenario answers, real touch destination, exercise filtering, early mock start and large text', () =>
+    quality({page,browser,baseURL,screenshots}))
+  await check('30 lessons, four modes, real recall and review, privacy and immutable publication',()=>
+    checkLessons({page,client,peer,send,browser,baseURL,screenshots}))
   console.log('Passed: '+groups+', Failed: 0, Skipped: 0')
 } finally {
   for(const {ctx,password} of users){try{await send(ctx.request,'/profile/account/delete','POST',{password},[204])}finally{await ctx.close()}}

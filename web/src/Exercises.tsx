@@ -1,22 +1,38 @@
 import { lazy, Suspense, useState } from 'react'
 import { ArrowRight, Braces, CircleCheck, Clock3, Database, ExternalLink, Lightbulb, RotateCcw } from 'lucide-react'
 import { useRuns } from './RunResults'
-import { label } from './types'
+import { label, labels } from './types'
 import { api, useAction, useResource } from './api'
 import { useDraft } from './draft'
 import { DraftConflict, ownerKey } from './Practice'
 import { signInLink, useSession } from './session'
 import type { Example, Exercise, ExerciseCard, ExerciseDraft, ExerciseKind, ExternalPractice } from './types'
-import { ActionLink, Badge, Button, CodeBlock, Dialog, Difficulty, Field, Link, Loading, PageTitle, Problem, Segments, navigate, shortDate } from './ui'
+import { ActionLink, Badge, Button, CodeBlock, Dialog, Difficulty, Empty, Field, Link, Loading, Options, PageTitle, Pagination, Problem, Segments, navigate, shortDate } from './ui'
 
 const CodeEditor = lazy(() => import('./CodeEditor'))
 const exerciseName = { coding: 'Coding Practice', sql: 'SQL Practice' }
+const fold = (value: string) => value.toLocaleLowerCase('vi').normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd')
 
 export function ExerciseList({ kind, params }: { kind: ExerciseKind; params: URLSearchParams }) {
   const external = kind === 'coding' && params.get('tab') === 'leetcode'
   const { user } = useSession()
   const list = useResource<ExerciseCard[]>(external ? null : '/exercises?kind=' + kind)
   const links = useResource<ExternalPractice[]>(external ? '/external-practice' : null)
+  const query = params.toString()
+  const words = fold(params.get('search') ?? '').trim().split(/\s+/).filter(Boolean)
+  // ponytail: filter this 80/60-item catalog locally; use API filters when payload size becomes costly.
+  const matches = (list.data ?? []).filter(item => words.every(word => fold(item.title + ' ' + item.tags.join(' ')).includes(word))
+    && (!params.get('difficulty') || item.difficulty === params.get('difficulty'))
+    && (!params.get('tag') || item.tags.includes(params.get('tag')!))
+    && (!params.get('progress') || item.progress === params.get('progress')))
+  const size = 9, page = Math.min(Math.max(1, Number.parseInt(params.get('page') ?? '', 10) || 1), Math.max(1, Math.ceil(matches.length / size)))
+  function filter(key: string, value: string) {
+    const next = new URLSearchParams(query)
+    if (value) next.set(key, value); else next.delete(key)
+    if (key !== 'page') next.delete('page')
+    navigate('/' + kind + (next.size ? '?' + next.toString() : ''), { preserveScroll: key !== 'page' })
+  }
+  const href = (slug: string) => '/' + kind + '/' + slug + (query ? '?catalog=' + encodeURIComponent(query) : '')
   return <div className="page">
     <PageTitle title={exerciseName[kind]} description={kind === 'coding' ? 'Luyện C# với đề tự biên soạn, test công khai và lời giải đối chiếu.'
       : 'Luyện T-SQL với schema, dữ liệu mẫu và kết quả đối chiếu theo từng phiên bản.'} />
@@ -24,15 +40,28 @@ export function ExerciseList({ kind, params }: { kind: ExerciseKind; params: URL
       selected={external ? 'external' : 'local'} change={x => navigate(x === 'external' ? '/coding?tab=leetcode' : '/coding')} />}
     {(list.loading || links.loading) && <Loading />}
     <Problem text={list.error} retry={list.reload} /><Problem text={links.error} retry={links.reload} />
-    {list.data && <div className="card-grid">{list.data.map(item => <article className="panel question-card" key={item.slug}>
+    {list.data && <><form className="panel content-panel stack" onSubmit={e => {
+      e.preventDefault(); filter('search', String(new FormData(e.currentTarget).get('search') ?? '').trim())
+    }}>
+      <div className="action-row"><Field label="Tìm bài tập"><input key={params.get('search') ?? ''} name="search" type="search" maxLength={120} defaultValue={params.get('search') ?? ''} placeholder="Tiêu đề hoặc kỹ năng…" /></Field><Button type="submit">Tìm kiếm</Button></div>
+      <div className="filter-grid">
+        <Field label="Độ khó"><select aria-label="Độ khó" value={params.get('difficulty') ?? ''} onChange={e => filter('difficulty', e.target.value)}><option value="">Tất cả</option><Options values={labels.difficulty} /></select></Field>
+        <Field label="Kỹ năng"><select aria-label="Kỹ năng" value={params.get('tag') ?? ''} onChange={e => filter('tag', e.target.value)}><option value="">Tất cả</option>{[...new Set(list.data.flatMap(item => item.tags))].sort((a,b)=>a.localeCompare(b,'vi')).map(tag=><option key={tag}>{tag}</option>)}</select></Field>
+        {user && <Field label="Trạng thái"><select aria-label="Trạng thái" value={params.get('progress') ?? ''} onChange={e => filter('progress', e.target.value)}><option value="">Tất cả</option><Options values={labels.exerciseProgress} /></select></Field>}
+      </div>
+    </form><div className="results-heading"><p role="status">{matches.length} / {list.data.length} bài tập</p>
+      {query && <Button tone="quiet" onClick={() => navigate('/' + kind)}>Xóa bộ lọc</Button>}</div>
+    <div className="card-grid">{matches.slice((page-1)*size,page*size).map(item => <article className="panel question-card" key={item.slug}>
       <div className="split"><span className={'topic-icon ' + (kind === 'sql' ? 'tone-sql' : 'tone-csharp')}>{kind === 'sql' ? <Database size={19} /> : <Braces size={19} />}</span>
         <Difficulty value={item.difficulty} /></div>
-      <h2><Link href={'/' + kind + '/' + item.slug}>{item.title}</Link></h2>
+      <h2><Link href={href(item.slug)}>{item.title}</Link></h2>
       <div className="tag-row">{item.tags.map(t => <span key={t}>{t}</span>)}</div>
       <div className="card-meta"><span><Clock3 size={14} />{item.minutes} phút</span><span>{item.runtime}</span></div>
       <div className="question-foot"><span>{label('exerciseProgress', item.progress)}</span>
-        <Link className="text-link" href={'/' + kind + '/' + item.slug}>Mở bài <ArrowRight size={15} /></Link></div>
-    </article>)}</div>}
+        <Link className="text-link" href={href(item.slug)}>Mở bài <ArrowRight size={15} /></Link></div>
+    </article>)}</div>
+    {matches.length ? <Pagination page={page} size={size} total={matches.length} change={n => filter('page', String(n))} />
+      : <Empty title="Không tìm thấy bài tập" detail="Thử từ khóa khác hoặc bỏ bớt bộ lọc." action={<Button onClick={() => navigate('/' + kind)}>Xóa bộ lọc</Button>} />}</>}
     {links.data && <div className="panel content-panel stack">
       <h2>Bài luyện trên LeetCode</h2><p className="muted">Trạng thái và ghi chú do bạn tự ghi nhận tại đây.</p>
       {links.data.map(x => <ExternalRow item={x} key={x.link.slug} allowEdit={Boolean(user)} />)}
@@ -74,10 +103,10 @@ export function ExerciseRoute({ kind, slug, params }: { kind: ExerciseKind; slug
   const resource = useResource<Exercise>('/exercises/' + encodeURIComponent(slug) + (version ? '?version=' + encodeURIComponent(version) : ''))
   if (resource.loading) return <Loading />
   if (!resource.data || resource.data.card.kind !== kind) return <Problem text={resource.error || 'Không tìm thấy bài tập trong khu vực này.'} retry={resource.reload} />
-  return <ExerciseWork key={slug + ':' + resource.data.card.version+':'+params.get('placement')} initial={resource.data} userId={user?.id} placement={params.get('placement')??undefined} />
+  return <ExerciseWork key={slug + ':' + resource.data.card.version+':'+params.get('placement')} initial={resource.data} userId={user?.id} placement={params.get('placement')??undefined} catalog={params.get('catalog') ?? undefined} />
 }
 
-function ExerciseWork({ initial, userId, placement }: { initial: Exercise; userId?: string; placement?:string }) {
+function ExerciseWork({ initial, userId, placement, catalog }: { initial: Exercise; userId?: string; placement?:string; catalog?:string }) {
   const [data, setData] = useState(initial)
   const [view, setView] = useState('problem')
   const [reset, setReset] = useState(false)
@@ -112,7 +141,7 @@ function ExerciseWork({ initial, userId, placement }: { initial: Exercise; userI
   const runs = useRuns(slug, version, Boolean(userId), data.runnerAvailable, draft.text,placement)
   const [width, setWidth] = useState(42)
   return <div className="page exercise-page">
-    <PageTitle title={card.title} back={placement ? ['/phien-hoc/'+encodeURIComponent(placement),'Kiểm tra đầu vào'] : data.reproduce ? ['/thuc-hanh?mode=debug', 'Debugging Lab'] : ['/' + kind, exerciseName[kind]]} />
+    <PageTitle title={card.title} back={placement ? ['/phien-hoc/'+encodeURIComponent(placement),'Kiểm tra đầu vào'] : catalog ? ['/'+kind+'?'+catalog,exerciseName[kind]] : data.reproduce ? ['/thuc-hanh?mode=debug', 'Debugging Lab'] : ['/' + kind, exerciseName[kind]]} />
     <div className="metadata"><Difficulty value={card.difficulty} /><span>{card.runtime}</span><span>{card.minutes} phút</span>
       <span>Bài v{version} · {kind === 'sql' ? 'Dữ liệu' : 'Test'} v{data.testVersion}</span>
       <label className="split-control">Độ rộng đề bài <input type="range" min={30} max={60} value={width} onChange={e => setWidth(Number(e.target.value))}/></label></div>

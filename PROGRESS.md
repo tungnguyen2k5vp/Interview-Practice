@@ -1,5 +1,13 @@
 # Bàn giao nâng cấp Interview Practice
 
+## V4 · Interactive learning và sửa lỗi audit · 02/12/2026
+
+Đã thêm **30 bài học** tại `/bai-hoc`: học mới, ôn nhanh, đào sâu và tự kiểm tra. Bài học có tiên quyết, giải thích, tình huống công việc, code có phiên bản, lập luận thử, đối chiếu, lỗi thường gặp, câu kiểm tra riêng và liên kết vận dụng/phỏng vấn/lịch ôn. Đọc và tự đối chiếu không ghi tiến độ hoặc tăng mastery. Câu kiểm tra tạo `StudySession` và dùng luồng chấm/transfer/scheduler hiện có. Học liệu dùng pipeline Materials với draft, xuất bản, revision bất biến và kiểm tham chiếu; không có migration hoặc dependency mới.
+
+Đã sửa mất lập luận tình huống khi đổi repository, kéo sơ đồ cảm ứng, bộ lọc/phân trang Coding và SQL, vị trí bắt đầu mock trên mobile, tiêu đề điều hướng, heading và bố cục chữ 200%. Build/lint, .NET recall/import, validator 30 bài và kiểm giao diện bằng Chrome với API fixture đã đạt. Kiểm tích hợp SQL/API mới chờ CI: quyền chạy host QA ngoài sandbox đã bị từ chối. [Báo cáo checkpoint](docs/qa/interactive-learning-20261202.md) phân biệt bằng chứng local và tích hợp.
+
+Ngân hàng vẫn **500 câu, 80 C#, 60 SQL, 40 review, 30 design, 25 project và 25 preset**; 30 bài học không cộng vào số câu. Phase 4–7 còn nguyên phạm vi. Sau khi gate Phase 3 đạt, tiếp tục **10 mini project challenges** trong Phase 4. Review UI thực hiện trong luồng chính do công cụ agent lỗi cấu hình model; không có review độc lập được suy diễn.
+
 ## V4 · Checkpoint Phase 1–2 · 28/11/2026
 
 Đã xác minh lại baseline `30b34ea`, bổ sung **244 câu** trong sáu batch và đưa tổng lên **500 câu Việt–Anh**. Có 424 câu Intern–Junior, 370 key trực tiếp và 130 bài vận dụng cho câu viết. Tổng học liệu: 80 C# gồm 30 debugging, 60 SQL, 40 code review, 30 system design, 25 project interview và 25 mock preset. Không có migration hoặc dependency mới.
