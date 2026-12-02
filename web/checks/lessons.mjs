@@ -34,7 +34,7 @@ export async function checkLessons({page,client,peer,send,browser,baseURL,screen
  await page.getByRole('link',{name:'Phỏng vấn chủ đề này',exact:true}).click()
  assert(await page.getByRole('checkbox',{name:'ASP.NET Core',exact:true}).isChecked())
  await page.goto('/bai-hoc/numeric-precision?mode=deep');await page.getByRole('link',{name:'Flashcard',exact:true}).click()
- assert.equal(await page.getByLabel('Chủ đề',{exact:false}).inputValue(),'csharp')
+ assert.equal(await page.getByLabel('Chủ đề',{exact:true}).inputValue(),'csharp')
  const path='/lessons/numeric-precision/1/check',id=randomUUID()
  await send(client,path,'POST',{id:'00000000-0000-0000-0000-000000000000'},[400])
  const guest=await browser.newContext({baseURL})
