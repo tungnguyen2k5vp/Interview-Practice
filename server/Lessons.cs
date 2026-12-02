@@ -12,9 +12,9 @@ internal sealed record LessonCheck(Guid Id);
 
 internal static class Lessons
 {
-    internal static async Task<QuestionVersion> Question(LessonRef link,PracticeDb db,CancellationToken ct) =>
+    internal static async Task<QuestionVersion> Question(LessonRef link,PracticeDb db,CancellationToken ct,bool current=false) =>
         await (from q in db.QuestionVersions.AsNoTracking() join h in db.Questions on q.Slug equals h.Slug
-            where q.Slug==link.Slug && q.Version==link.Version && h.Published>=link.Version select q).SingleOrDefaultAsync(ct)
+            where q.Slug==link.Slug && q.Version==link.Version && (current?h.Published==link.Version:h.Published>=link.Version) select q).SingleOrDefaultAsync(ct)
         ?? throw ApiProblem.Invalid("Bài học cần tham chiếu phiên bản câu hỏi đã xuất bản.");
 
     internal static async Task Validate(InteractiveLesson l,Materials m,PracticeDb db,CancellationToken ct)
@@ -39,10 +39,11 @@ internal static class Lessons
             active.Remove(slug);
         }
         Visit(l.Slug);
-        await Question(l.Check,db,ct);
-        foreach(var r in l.Questions)await Question(r,db,ct);
+        // New publications pin the current release; existing lessons retain their reviewed older pins.
+        await Question(l.Check,db,ct,current:true);
+        foreach(var r in l.Questions)await Question(r,db,ct,current:true);
         if(l.ExampleKind=="question") {
-            if(string.IsNullOrWhiteSpace(Catalog.Content(await Question(l.Example,db,ct)).Code))throw ApiProblem.Invalid("Ví dụ cần đoạn code minh họa.");
+            if(string.IsNullOrWhiteSpace(Catalog.Content(await Question(l.Example,db,ct,current:true)).Code))throw ApiProblem.Invalid("Ví dụ cần đoạn code minh họa.");
         }else m.Find<ReviewCase>("review",l.Example.Slug,l.Example.Version);
         if(l.Exercise is {} exercise)m.Find<ExerciseContent>("exercise",exercise.Slug,exercise.Version);
         if(l.Review is {} review)m.Find<ReviewCase>("review",review.Slug,review.Version);

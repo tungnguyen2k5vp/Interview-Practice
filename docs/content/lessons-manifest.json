@@ -3,7 +3,7 @@
   "snapshotOn": "2026-12-02",
   "scope": "V4 Phase 3; 30 original Vietnamese lessons composed around existing versioned questions and code reviews.",
   "review": "Editorial technical review in the implementation thread. Primary contracts and executable examples are reused from the previously verified V3/V4 catalog; no new code snippets, SQL datasets, quiz keys or fresh HTTP-source verification are claimed.",
-  "evidence": "Baseline ba34486: 546 content execution cases and 140 Docker exercise references. These are prior evidence, not rerun results for this checkpoint. Lesson text is explanatory and does not establish mastery. Live API/browser gates run in CI.",
+  "evidence": "CI 46858350766 on 2dabaa7 reran 546 content execution cases, 13 journey and 19 upgrade groups against SQL Server. Baseline ba34486's 140 Docker exercise references were not rerun. Lesson text is explanatory and does not establish mastery. No fresh HTTP-source verification is claimed.",
   "items": [
     {
       "slug": "numeric-precision",

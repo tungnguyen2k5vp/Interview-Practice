@@ -519,6 +519,7 @@ try {
     quality({page,browser,baseURL,screenshots}))
   await check('30 lessons, four modes, real recall and review, privacy and immutable publication',()=>
     checkLessons({page,client,peer,send,browser,baseURL,screenshots}))
+  assert.deepEqual(errors,[])
   console.log('Passed: '+groups+', Failed: 0, Skipped: 0')
 } finally {
   for(const {ctx,password} of users){try{await send(ctx.request,'/profile/account/delete','POST',{password},[204])}finally{await ctx.close()}}
